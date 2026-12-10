@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earnmoney - Official Trusted Selling Website</title>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Arial, sans-serif;
+    }
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #090d16 0%, #0f172a 50%, #1e1b4b 100%);
+      color: #ffffff;
+      padding: 18px;
+    }
+    .container {
+      width: 100%;
+      max-width: 500px;
+    }
+    .card {
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      padding: 26px 22px;
+      border-radius: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
+      margin-bottom: 18px;
+    }
+    .text-center {
+      text-align: center;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      letter-spacing: 0.5px;
+    }
+    h1 {
+      font-size: 23px;
+      margin-bottom: 8px;
+      color: #f8fafc;
+    }
+    h2 {
+      font-size: 18px;
+      margin-bottom: 14px;
+      color: #38bdf8;
+    }
+    p.subtitle {
+      font-size: 14px;
+      color: #cbd5e1;
+      line-height: 1.5;
+      margin-bottom: 20px;
+    }
+    .btn-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 10px;
+    }
+    .user-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: #0f172a;
+      padding: 10px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 12px;
+      color: #94a3b8;
+      border: 1px solid #334155;
+      gap: 8px;
+    }
+    .user-bar span {
+      color: #38bdf8;
+      font-weight: 600;
+      word-break: break-all;
+    }
+    .logout-btn {
+      background: #ef4444;
+      color: #fff;
+      border: none;
+      padding: 6px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .info-box {
+      background: rgba(15, 23, 42, 0.75);
+      border-left: 3px solid #38bdf8;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      color: #e2e8f0;
+      line-height: 1.5;
+      margin-bottom: 18px;
+    }
+    .price-banner {
+      background: linear-gradient(90deg, rgba(245, 158, 11, 0.16), rgba(234, 88, 12, 0.16));
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      color: #fcd34d;
+      padding: 10px 14px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .form-group {
+      margin-bottom: 14px;
+      text-align: left;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #e2e8f0;
+      margin-bottom: 6px;
+    }
+    input[type="text"],
+    textarea {
+      width: 100%;
+      padding: 11px 12px;
+      border-radius: 9px;
+      border: 1px solid #334155;
+      background: #0f172a;
+      color: #ffffff;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input[type="text"]:focus,
+    textarea:focus {
+      border-color: #38bdf8;
+    }
+    textarea {
+      resize: vertical;
+      min-height: 75px;
+    }
+    .discord-box {
+      background: rgba(88, 101, 242, 0.15);
+      border: 1px solid rgba(88, 101, 242, 0.45);
+      padding: 12px 14px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-size: 13px;
+      color: #e0e7ff;
+      line-height: 1.5;
+    }
+    .discord-link {
+      display: inline-block;
+      margin-top: 8px;
+      background: #5865F2;
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      padding: 8px 14px;
+      border-radius: 8px;
+    }
+    .discord-link:hover {
+      background: #4752c4;
+    }
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(90deg, #10b981, #059669);
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+    }
+    .submit-btn:hover {
+      opacity: 0.92;
+    }
+    #formMessage {
+      margin-top: 12px;
+      font-size: 13px;
+      text-align: center;
+      color: #34d399;
+      font-weight: 600;
+    }
+    #loginDebug {
+      margin-top: 12px;
+      font-size: 12px;
+      color: #fbbf24;
+      word-break: break-word;
+    }
+    .records-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .public-tag {
+      font-size: 11px;
+      background: rgba(56, 189, 248, 0.15);
+      color: #38bdf8;
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+    .record-item {
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+    .record-item:last-child {
+      margin-bottom: 0;
+    }
+    .record-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+      border-bottom: 1px solid #1e293b;
+      padding-bottom: 5px;
+    }
+    .record-row strong {
+      color: #38bdf8;
+    }
+    .empty-msg {
+      text-align: center;
+      color: #94a3b8;
+      font-size: 13px;
+      padding: 12px 0;
+    }
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- LOGIN SECTION -->
+    <div id="loginSection" class="card text-center">
+      <div class="badge">VERIFIED BY GITHUB</div>
+      <h1>Earnmoney Official</h1>
+      <p class="subtitle">Sign in with your Google account to access the trusted selling dashboard.</p>
+
+      <div class="btn-wrap">
+        <div
+          id="g_id_onload"
+          data-client_id="1052979435347-abp710vkagqin6p7e1atec75tn260ch7.apps.googleusercontent.com"
+          data-context="signin"
+          data-ux_mode="popup"
+          data-callback="handleCredentialResponse"
+          data-auto_prompt="false"
+        ></div>
+
+        <div
+          class="g_id_signin"
+          data-type="standard"
+          data-shape="rectangular"
+          data-theme="outline"
+          data-text="signin_with"
+          data-size="large"
+          data-logo_alignment="left"
+        ></div>
+      </div>
+      <div id="loginDebug"></div>
+    </div>
+
+    <!-- DASHBOARD SECTION (SHOWS AFTER SIGN IN) -->
+    <div id="dashboardSection" class="hidden">
+      <div class="card">
+        <div class="user-bar">
+          <div>Logged in: <span id="userEmailDisplay"></span></div>
+          <button class="logout-btn" onclick="logoutUser()">Logout</button>
+        </div>
+
+        <div class="badge">OFFICIAL & TRUSTED PLATFORM</div>
+        <h1>Earnmoney Official Trusted Selling Website</h1>
+        <div class="info-box">
+          Welcome to <strong>Earnmoney Official</strong> — a trusted platform where you can safely submit and sell your digital products or accounts at fair prices with fast support.
+        </div>
+
+        <h2>Selling Your Product</h2>
+
+        <form id="sellForm" onsubmit="submitProductForm(event)">
+          <div class="form-group">
+            <label for="productInput">What is your product -</label>
+            <input
+              type="text"
+              id="productInput"
+              placeholder="Enter your product or email details..."
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="passwordInput">If any need kind of password enter password -</label>
+            <input
+              type="text"
+              id="passwordInput"
+              placeholder="Enter password (or write 'None' if not required)"
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="extraNote">Additional Text / Details -</label>
+            <textarea
+              id="extraNote"
+              placeholder="Write any extra details or message about your product..."
+            ></textarea>
+          </div>
+
+          <div class="price-banner">
+            💰 Price is ₹10 Rs (In special occasions, we upgrade the price!)
+          </div>
+
+          <div class="discord-box">
+            <div><strong>Step to Continue Payment:</strong></div>
+            <div>Join the official Discord server to continue your payment:</div>
+            <a
+              class="discord-link"
+              href="https://discord.gg/yw7FbWKyT"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Join Official Discord Server
+            </a>
+          </div>
+
+          <button type="submit" class="submit-btn">Submit This</button>
+          <div id="formMessage"></div>
+        </form>
+      </div>
+    </div>
+
+    <!-- PUBLIC RECORDS SECTION (VISIBLE TO ALL) -->
+    <div class="card">
+      <div class="records-header">
+        <h2 style="margin-bottom: 0;">Submitted Forms Record</h2>
+        <span class="public-tag">Public to All</span>
+      </div>
+      <p class="subtitle" style="margin-bottom: 14px; font-size: 12px;">
+        All submitted product forms and text records appear below:
+      </p>
+      <div id="recordsList"></div>
+    </div>
+
+  </div>
+
+  <script>
+    const STORAGE_KEY = "earnmoney_public_records_v1";
+    const USER_KEY = "earnmoney_logged_user";
+    let currentUser = null;
+
+    function decodeJwtResponse(token) {
+      try {
+        if (!token || typeof token !== "string") return {};
+        const parts = token.split(".");
+        if (parts.length < 2) return {};
+        let base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (base64.length % 4) {
+          base64 += "=";
+        }
+        const binaryStr = atob(base64);
+        const bytes = new Uint8Array(binaryStr.length);
+        for (let i = 0; i < binaryStr.length; i++) {
+          bytes[i] = binaryStr.charCodeAt(i);
+        }
+        const jsonPayload = new TextDecoder().decode(bytes);
+        return JSON.parse(jsonPayload);
+      } catch (err) {
+        return {};
+      }
+    }
+
+    function showDashboard(user) {
+      currentUser = user || { name: "Seller", email: "Verified Account" };
+      const loginEl = document.getElementById("loginSection");
+      const dashEl = document.getElementById("dashboardSection");
+      const emailDisplay = document.getElementById("userEmailDisplay");
+
+      if (loginEl) loginEl.classList.add("hidden");
+      if (dashEl) {
+        dashEl.classList.remove("hidden");
+        dashEl.style.display = "block";
+      }
+      if (emailDisplay) {
+        emailDisplay.textContent =
+          (currentUser.name || "User") +
+          (currentUser.email ? " (" + currentUser.email + ")" : "");
+      }
+    }
+
+    window.handleCredentialResponse = function(response) {
+      try {
+        const userData = response && response.credential
+          ? decodeJwtResponse(response.credential)
+          : {};
+        const userObj = {
+          name: userData.name || "Seller",
+          email: userData.email || "Google User"
+        };
+        try {
+          localStorage.setItem(USER_KEY, JSON.stringify(userObj));
+        } catch (e) {}
+        showDashboard(userObj);
+      } catch (e) {
+        const debugEl = document.getElementById("loginDebug");
+        if (debugEl) debugEl.textContent = "Login notice: " + e.message;
+        showDashboard({ name: "Seller", email: "Google User" });
+      }
+    };
+
+    function logoutUser() {
+      try {
+        localStorage.removeItem(USER_KEY);
+      } catch (e) {}
+      currentUser = null;
+      const dashEl = document.getElementById("dashboardSection");
+      const loginEl = document.getElementById("loginSection");
+      if (dashEl) {
+        dashEl.classList.add("hidden");
+        dashEl.style.display = "none";
+      }
+      if (loginEl) {
+        loginEl.classList.remove("hidden");
+        loginEl.style.display = "block";
+      }
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement("div");
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function getRecords() {
+      try {
+        return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function renderRecords() {
+      const listEl = document.getElementById("recordsList");
+      const records = getRecords();
+
+      if (records.length === 0) {
+        listEl.innerHTML =
+          '<div class="empty-msg">No forms submitted yet. Sign in above to submit the first product!</div>';
+        return;
+      }
+
+      listEl.innerHTML = records
+        .map(
+          (item, index) => `
+          <div class="record-item">
+            <div class="record-top">
+              <span>#${records.length - index} • By: ${escapeHtml(item.seller)}</span>
+              <span>${escapeHtml(item.time)}</span>
+            </div>
+            <div class="record-row"><strong>Product:</strong> ${escapeHtml(item.product)}</div>
+            <div class="record-row"><strong>Password Info:</strong> ${escapeHtml(item.password || "Not provided")}</div>
+            <div class="record-row"><strong>Text / Details:</strong> ${escapeHtml(item.note || "No extra text")}</div>
+            <div class="record-row"><strong>Price:</strong> ₹10 Rs (Upgradeable on occasions)</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function submitProductForm(event) {
+      event.preventDefault();
+      if (!currentUser) return;
+
+      const product = document.getElementById("productInput").value.trim();
+      const password = document.getElementById("passwordInput").value.trim();
+      const note = document.getElementById("extraNote").value.trim();
+
+      if (!product) return;
+
+      const newRecord = {
+        seller: currentUser.name + " (" + currentUser.email + ")",
+        product: product,
+        password: password || "None",
+        note: note || "No extra text",
+        time: new Date().toLocaleString()
+      };
+
+      const records = getRecords();
+      records.unshift(newRecord);
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+      } catch (e) {}
+
+      document.getElementById("sellForm").reset();
+      const msgEl = document.getElementById("formMessage");
+      msgEl.textContent = "✅ Form submitted! Record added below. Join Discord to continue payment.";
+
+      renderRecords();
+
+      setTimeout(() => {
+        msgEl.textContent = "";
+      }, 5000);
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderRecords();
+      try {
+        const savedUser = localStorage.getItem(USER_KEY);
+        if (savedUser) {
+          showDashboard(JSON.parse(savedUser));
+        }
+      } catch (e) {}
+    });
+  </script>
+</body>
+</html>
