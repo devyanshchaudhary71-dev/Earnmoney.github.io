@@ -743,4 +743,509 @@
           <div class="form-group">
             <label for="deliveryType">Delivery / Payment Status -</label>
             <select id="deliveryType">
+                        </div>
+
+          <div class="form-group">
+            <label for="deliveryType">Delivery / Payment Status -</label>
+            <select id="deliveryType">
+              <option value="Pending Discord Payment">Pending Discord Payment</option>
+              <option value="Ready for Verification">Ready for Verification</option>
+              <option value="Instant Details Provided">Instant Details Provided</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="productDetails">Full Product Details & Text -</label>
+          <textarea
+            id="productDetails"
+            placeholder="Write complete details, terms, text, or instructions about your product..."
+          ></textarea>
+        </div>
+
+        <div class="checkbox-row">
+          <input type="checkbox" id="acceptTermsBox" required />
+          <label for="acceptTermsBox" style="margin-bottom: 0; font-weight: 500;">
+            I agree to the <a href="#termsCard" onclick="showTermsSection(event)" style="color: var(--accent);">Terms and Conditions of Earnmoney Official</a> and confirm my details are accurate.
+          </label>
+        </div>
+
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-success" style="flex: 2; min-width: 180px;">
+            Submit This
+          </button>
+          <button type="reset" class="btn btn-outline" style="flex: 1;">
+            Reset Form
+          </button>
+        </div>
+      </form>
+
+      <div id="submitStatusMsg"></div>
+    </div>
+
+    <!-- PUBLIC SUBMITTED FORMS RECORD -->
+    <div id="recordsCard" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+        <h2 style="margin-bottom: 0;">Submitted Forms Record</h2>
+        <span class="badge" style="margin-bottom: 0;">PUBLIC TO ALL</span>
+      </div>
+      <p class="desc" style="margin-bottom: 14px;">
+        All submitted product forms and text details are displayed publicly below:
+      </p>
+      <div id="publicRecordsList"></div>
+    </div>
+
+    <!-- TERMS AND CONDITIONS SECTION -->
+    <div id="termsCard" class="card">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+        <h2 style="margin-bottom: 0;">Terms and Conditions of This Website</h2>
+        <button type="button" class="btn btn-outline btn-sm" onclick="toggleTermsSection()">Hide / Show</button>
+      </div>
+      <div id="termsContent" class="terms-box">
+        <p><strong>Earnmoney Official Trusted Selling Website — Terms & Conditions:</strong></p>
+        <ul>
+          <li><strong>Pricing Policy:</strong> Standard listing/service price is <strong>10 rs</strong>, and during special occasions we may upgrade or revise that price.</li>
+          <li><strong>Payment & Verification:</strong> To continue payment and verification, users must join the official Discord server (<strong>https://discord.gg/yw7FbWKyT</strong>) and follow staff/admin instructions.</li>
+          <li><strong>Accurate Information:</strong> Sellers must provide genuine product details, valid text descriptions, and accurate password info where required.</li>
+          <li><strong>Public Visibility:</strong> Submitted form entries and text details may be visible publicly on the Submitted Forms Record and reviewed in the Ownz Panel.</li>
+          <li><strong>Moderation & Blacklist:</strong> Fraudulent activity, spam, or rule violations can result in immediate blacklisting by Ownz or Admins.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const OWNZ_SECRET_CODE = "20102015";
+    const KEYS = {
+      session: "em_v2_session",
+      records: "em_v2_records",
+      admins: "em_v2_admins",
+      blacklist: "em_v2_blacklist",
+      ownzUnlocked: "em_v2_ownz_unlocked"
+    };
+
+    let currentSession = null;
+
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function saveJson(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (e) {}
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement("div");
+      div.textContent = String(str ?? "");
+      return div.innerHTML;
+    }
+
+    function isBlacklisted(email) {
+      if (!email) return false;
+      const list = loadJson(KEYS.blacklist, []);
+      return list.includes(email.trim().toLowerCase());
+    }
+
+    function setAlert(elId, type, text) {
+      const el = document.getElementById(elId);
+      if (!el) return;
+      if (!text) {
+        el.innerHTML = "";
+        return;
+      }
+      const cls = type === "error" ? "alert-error" : type === "info" ? "alert-info" : "alert-success";
+      el.innerHTML = `<div class="alert ${cls}">${escapeHtml(text)}</div>`;
+    }
+
+    function decodeJwtResponse(token) {
+      try {
+        if (!token || typeof token !== "string") return {};
+        const parts = token.split(".");
+        if (parts.length < 2) return {};
+        let base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
+        while (base64.length % 4) {
+          base64 += "=";
+        }
+        const bin = atob(base64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return JSON.parse(new TextDecoder().decode(bytes));
+      } catch (e) {
+        return {};
+      }
+    }
+
+    function enterDashboard(sessionObj) {
+      if (sessionObj && sessionObj.email && isBlacklisted(sessionObj.email)) {
+        setAlert("authMessage", "error", "Access Denied: This email is blacklisted by Ownz.");
+        return;
+      }
+
+      currentSession = sessionObj || { name: "Verified Seller", email: "Member Account", method: "Direct" };
+      saveJson(KEYS.session, currentSession);
+
+      document.getElementById("authCard").classList.add("hidden");
+      document.getElementById("dashboardCard").classList.remove("hidden");
+      document.getElementById("activeUserLabel").textContent =
+        `${currentSession.name} (${currentSession.email})`;
+      setAlert("authMessage", "", "");
+    }
+
+    window.handleCredentialResponse = function(response) {
+      const payload = response && response.credential ? decodeJwtResponse(response.credential) : {};
+      const email = (payload.email || "google.user@gmail.com").trim();
+      if (isBlacklisted(email)) {
+        setAlert("authMessage", "error", "This Google account is blacklisted.");
+        return;
+      }
+      enterDashboard({
+        name: payload.name || "Google User",
+        email: email,
+        method: "Google"
+      });
+    };
+
+    function quickContinueDashboard() {
+      enterDashboard({
+        name: "Trusted Seller",
+        email: "seller@earnmoney.official",
+        method: "Quick Access"
+      });
+    }
+
+    function handleEmailSignIn(event) {
+      event.preventDefault();
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      if (!email || !password) {
+        setAlert("authMessage", "error", "Please enter both email and password.");
+        return;
+      }
+
+      if (isBlacklisted(email)) {
+        setAlert("authMessage", "error", "Login blocked: This email is on the blacklist.");
+        return;
+      }
+
+      const displayName = email.split("@")[0];
+      enterDashboard({
+        name: displayName,
+        email: email,
+        method: "Email/Password"
+      });
+    }
+
+    function signOutUser() {
+      currentSession = null;
+      try {
+        localStorage.removeItem(KEYS.session);
+      } catch (e) {}
+      document.getElementById("dashboardCard").classList.add("hidden");
+      document.getElementById("authCard").classList.remove("hidden");
+      setAlert("authMessage", "info", "You have signed out.");
+    }
+
+    function openOwnzCodePrompt() {
+      document.getElementById("ownzCodeCard").classList.remove("hidden");
+      setAlert("ownzCodeMessage", "", "");
+      document.getElementById("ownzCodeInput").focus();
+      document.getElementById("ownzCodeCard").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeOwnzCodePrompt() {
+      document.getElementById("ownzCodeCard").classList.add("hidden");
+      document.getElementById("ownzCodeInput").value = "";
+      setAlert("ownzCodeMessage", "", "");
+    }
+
+    function verifyOwnzCode(event) {
+      event.preventDefault();
+      const code = document.getElementById("ownzCodeInput").value.trim();
+      if (code === OWNZ_SECRET_CODE) {
+        saveJson(KEYS.ownzUnlocked, true);
+        document.getElementById("ownzCodeCard").classList.add("hidden");
+        document.getElementById("ownzCodeInput").value = "";
+        document.getElementById("ownzPanelCard").classList.remove("hidden");
+        renderOwnzPanel();
+        document.getElementById("ownzPanelCard").scrollIntoView({ behavior: "smooth" });
+      } else {
+        setAlert("ownzCodeMessage", "error", "Invalid Ownz code. Try again.");
+      }
+    }
+
+    function lockOwnzPanel() {
+      saveJson(KEYS.ownzUnlocked, false);
+      document.getElementById("ownzPanelCard").classList.add("hidden");
+    }
+
+    function addAdmin(event) {
+      event.preventDefault();
+      const input = document.getElementById("newAdminEmail");
+      const email = input.value.trim().toLowerCase();
+      if (!email) return;
+
+      const admins = loadJson(KEYS.admins, []);
+      if (!admins.includes(email)) {
+        admins.push(email);
+        saveJson(KEYS.admins, admins);
+      }
+      input.value = "";
+      renderAdmins();
+    }
+
+    function removeAdmin(email) {
+      const admins = loadJson(KEYS.admins, []).filter((item) => item !== email);
+      saveJson(KEYS.admins, admins);
+      renderAdmins();
+    }
+
+    function addBlacklist(event) {
+      event.preventDefault();
+      const input = document.getElementById("blacklistEmail");
+      const email = input.value.trim().toLowerCase();
+      if (!email) return;
+
+      const list = loadJson(KEYS.blacklist, []);
+      if (!list.includes(email)) {
+        list.push(email);
+        saveJson(KEYS.blacklist, list);
+      }
+      input.value = "";
+      renderBlacklist();
+
+      if (currentSession && currentSession.email && currentSession.email.toLowerCase() === email) {
+        signOutUser();
+        setAlert("authMessage", "error", `${email} has been blacklisted.`);
+      }
+    }
+
+    function removeBlacklist(email) {
+      const list = loadJson(KEYS.blacklist, []).filter((item) => item !== email);
+      saveJson(KEYS.blacklist, list);
+      renderBlacklist();
+    }
+
+    function renderAdmins() {
+      const admins = loadJson(KEYS.admins, []);
+      const el = document.getElementById("adminsList");
+      if (!el) return;
+      if (admins.length === 0) {
+        el.innerHTML = `<span style="font-size: 12px; color: var(--text-muted);">No extra admins added yet.</span>`;
+        return;
+      }
+      el.innerHTML = admins
+        .map(
+          (email) => `
+          <span class="pill-item">
+            <span>${escapeHtml(email)}</span>
+            <button type="button" class="btn btn-danger btn-sm" style="padding: 2px 7px;" onclick="removeAdmin('${escapeHtml(email)}')">✕</button>
+          </span>
+        `
+        )
+        .join("");
+    }
+
+    function renderBlacklist() {
+      const list = loadJson(KEYS.blacklist, []);
+      const el = document.getElementById("blacklistList");
+      if (!el) return;
+      if (list.length === 0) {
+        el.innerHTML = `<span style="font-size: 12px; color: var(--text-muted);">No blacklisted users.</span>`;
+        return;
+      }
+      el.innerHTML = list
+        .map(
+          (email) => `
+          <span class="pill-item">
+            <span>${escapeHtml(email)}</span>
+            <button type="button" class="btn btn-success btn-sm" style="padding: 2px 7px;" onclick="removeBlacklist('${escapeHtml(email)}')">Unblock</button>
+          </span>
+        `
+        )
+        .join("");
+    }
+
+    function deleteSingleRecord(index) {
+      const records = loadJson(KEYS.records, []);
+      records.splice(index, 1);
+      saveJson(KEYS.records, records);
+      renderAllRecordsViews();
+    }
+
+    function clearAllRecords() {
+      saveJson(KEYS.records, []);
+      renderAllRecordsViews();
+    }
+
+    function renderOwnzForms() {
+      const records = loadJson(KEYS.records, []);
+      const el = document.getElementById("ownzFormsList");
+      if (!el) return;
+      if (records.length === 0) {
+        el.innerHTML = `<div class="empty-state">No submitted forms found.</div>`;
+        return;
+      }
+      el.innerHTML = records
+        .map(
+          (r, idx) => `
+          <div class="record-card" style="margin-bottom: 10px;">
+            <div class="record-head">
+              <span>#${records.length - idx} • ${escapeHtml(r.submittedBy)}</span>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <span>${escapeHtml(r.time)}</span>
+                <button type="button" class="btn btn-danger btn-sm" style="padding: 3px 8px;" onclick="deleteSingleRecord(${idx})">Delete</button>
+              </div>
+            </div>
+            <div class="record-field"><strong>Product:</strong> ${escapeHtml(r.product)}</div>
+            <div class="record-field"><strong>Category:</strong> ${escapeHtml(r.category)}</div>
+            <div class="record-field"><strong>Price:</strong> ${escapeHtml(r.price)}</div>
+            <div class="record-field"><strong>Password:</strong> ${escapeHtml(r.password)}</div>
+            <div class="record-field"><strong>Contact:</strong> ${escapeHtml(r.contact)}</div>
+            <div class="record-field"><strong>Status:</strong> ${escapeHtml(r.status)}</div>
+            <div class="record-field"><strong>Details / Text:</strong> ${escapeHtml(r.details)}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderOwnzPanel() {
+      renderAdmins();
+      renderBlacklist();
+      renderOwnzForms();
+    }
+
+    function handleProductSubmit(event) {
+      event.preventDefault();
+      if (currentSession && currentSession.email && isBlacklisted(currentSession.email)) {
+        setAlert("submitStatusMsg", "error", "You are blacklisted and cannot submit forms.");
+        return;
+      }
+
+      const product = document.getElementById("productName").value.trim();
+      const category = document.getElementById("productCategory").value;
+      const price = document.getElementById("productPrice").value.trim() || "10 rs (in occasion we upgrade that)";
+      const password = document.getElementById("productPassword").value.trim() || "None";
+      const contact = document.getElementById("sellerContact").value.trim() || "Not specified";
+      const status = document.getElementById("deliveryType").value;
+      const details = document.getElementById("productDetails").value.trim() || "No additional text";
+
+      if (!product) {
+        setAlert("submitStatusMsg", "error", "Please enter what your product is.");
+        return;
+      }
+
+      const actor = currentSession
+        ? `${currentSession.name} (${currentSession.email})`
+        : "Trusted Seller";
+
+      const newRecord = {
+        submittedBy: actor,
+        product,
+        category,
+        price,
+        password,
+        contact,
+        status,
+        details,
+        time: new Date().toLocaleString()
+      };
+
+      const records = loadJson(KEYS.records, []);
+      records.unshift(newRecord);
+      saveJson(KEYS.records, records);
+
+      document.getElementById("detailedSellForm").reset();
+      document.getElementById("productPrice").value = "10 rs (in occasion we upgrade that)";
+
+      setAlert(
+        "submitStatusMsg",
+        "success",
+        "Form submitted successfully! Record is now public below. Join https://discord.gg/yw7FbWKyT to continue your payment."
+      );
+      renderAllRecordsViews();
+    }
+
+    function renderPublicRecords() {
+      const records = loadJson(KEYS.records, []);
+      const el = document.getElementById("publicRecordsList");
+      if (!el) return;
+
+      if (records.length === 0) {
+        el.innerHTML = `<div class="empty-state">No forms submitted yet. Sign in above and submit a product to see it here.</div>`;
+        return;
+      }
+
+      el.innerHTML = records
+        .map(
+          (r, idx) => `
+          <div class="record-card">
+            <div class="record-head">
+              <span><strong>Form #${records.length - idx}</strong> • ${escapeHtml(r.submittedBy)}</span>
+              <span>${escapeHtml(r.time)}</span>
+            </div>
+            <div class="record-field"><strong>What is your product:</strong> ${escapeHtml(r.product)}</div>
+            <div class="record-field"><strong>Category:</strong> ${escapeHtml(r.category)}</div>
+            <div class="record-field"><strong>Price:</strong> ${escapeHtml(r.price)}</div>
+            <div class="record-field"><strong>Password Info:</strong> ${escapeHtml(r.password)}</div>
+            <div class="record-field"><strong>Contact / Discord:</strong> ${escapeHtml(r.contact)}</div>
+            <div class="record-field"><strong>Status:</strong> ${escapeHtml(r.status)}</div>
+            <div class="record-field"><strong>Text / Details:</strong> ${escapeHtml(r.details)}</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderAllRecordsViews() {
+      renderPublicRecords();
+      renderOwnzForms();
+    }
+
+    function scrollToSection(id) {
+      const el = document.getElementById(id);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function toggleTermsSection() {
+      const content = document.getElementById("termsContent");
+      const card = document.getElementById("termsCard");
+      card.classList.remove("hidden");
+      content.classList.toggle("hidden");
+      card.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function showTermsSection(event) {
+      if (event) event.preventDefault();
+      document.getElementById("termsCard").classList.remove("hidden");
+      document.getElementById("termsContent").classList.remove("hidden");
+      document.getElementById("termsCard").scrollIntoView({ behavior: "smooth" });
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      renderAllRecordsViews();
+
+      const savedSession = loadJson(KEYS.session, null);
+      if (savedSession && (!savedSession.email || !isBlacklisted(savedSession.email))) {
+        enterDashboard(savedSession);
+      }
+
+      if (loadJson(KEYS.ownzUnlocked, false) === true) {
+        document.getElementById("ownzPanelCard").classList.remove("hidden");
+        renderOwnzPanel();
+      }
+    });
+  </script>
+</body>
+  </html>
+            
          
