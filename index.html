@@ -3,34 +3,43 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Earnmoney Official — Trusted Selling Platform</title>
+  <title>Earnmoney Official (｡•̀ᴗ-)✧ — Cute Trusted Selling Platform ♡</title>
   <script src="https://accounts.google.com/gsi/client" async defer></script>
   <style>
     :root {
-      --bg-dark: #070b14;
-      --bg-card: #111827;
-      --border: rgba(148, 163, 184, 0.18);
-      --text-main: #f8fafc;
-      --text-muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #6366f1;
-      --success: #10b981;
-      --danger: #ef4444;
-      --warning: #f59e0b;
-      --discord: #5865F2;
+      --bg-peach: #fff1f2;
+      --bg-blush: #ffe4e6;
+      --card-bg: rgba(255, 250, 248, 0.9);
+      --card-soft: rgba(255, 228, 230, 0.72);
+      --border-cute: rgba(244, 114, 182, 0.38);
+      --text-cute: #4a192c;
+      --text-muted-cute: #834b61;
+      --pink-main: #ec4899;
+      --pink-deep: #db2777;
+      --peach-accent: #fb923c;
+      --peach-soft: #ffedd5;
+      --success-cute: #10b981;
+      --danger-cute: #f43f5e;
+      --warning-cute: #f59e0b;
+      --discord-cute: #6366f1;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+      font-family: 'Segoe UI', 'Trebuchet MS', Arial, sans-serif;
     }
 
     body {
       min-height: 100vh;
-      background: radial-gradient(circle at top, #172554 0%, var(--bg-dark) 55%);
-      color: var(--text-main);
+      background-image:
+        linear-gradient(135deg, rgba(255, 237, 213, 0.65) 0%, rgba(252, 231, 243, 0.68) 50%, rgba(255, 228, 230, 0.72) 100%),
+        url("https://i.pinimg.com/736x/e6/88/fd/e688fdd749c90192fc6a5768f7967a31.jpg");
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+      color: var(--text-cute);
       padding: 18px;
       display: flex;
       justify-content: center;
@@ -49,11 +58,13 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: rgba(17, 24, 39, 0.92);
-      border: 1px solid var(--border);
+      background: rgba(255, 250, 248, 0.92);
+      border: 1.5px solid var(--border-cute);
       padding: 12px 16px;
-      border-radius: 14px;
+      border-radius: 20px;
       margin-bottom: 16px;
+      box-shadow: 0 10px 25px rgba(236, 72, 153, 0.16);
+      backdrop-filter: blur(8px);
     }
 
     .brand-box {
@@ -64,26 +75,28 @@
     }
 
     .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #fb923c, #f472b6, #ec4899);
       display: flex;
       align-items: center;
       justify-content: center;
       font-weight: 800;
       font-size: 16px;
       color: #fff;
+      box-shadow: 0 6px 14px rgba(236, 72, 153, 0.28);
     }
 
     .brand-title {
       font-size: 15px;
-      font-weight: 700;
+      font-weight: 800;
+      color: var(--text-cute);
     }
 
     .brand-sub {
-      font-size: 11px;
-      color: var(--text-muted);
+      font-size: 11.5px;
+      color: var(--text-muted-cute);
     }
 
     .nav-actions {
@@ -93,59 +106,66 @@
     }
 
     .card {
-      background: rgba(17, 24, 39, 0.95);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      background: var(--card-bg);
+      border: 1.5px solid var(--border-cute);
+      border-radius: 24px;
       padding: 24px 20px;
-      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.45);
+      box-shadow: 0 16px 38px rgba(219, 39, 119, 0.16);
       margin-bottom: 18px;
+      backdrop-filter: blur(10px);
     }
 
     .badge {
       display: inline-block;
-      font-size: 11px;
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.6px;
-      padding: 4px 10px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(16, 185, 129, 0.14);
-      color: #34d399;
-      border: 1px solid rgba(52, 211, 153, 0.35);
+      background: #fce7f3;
+      color: #be185d;
+      border: 1px solid #f9a8d4;
       margin-bottom: 10px;
     }
 
+    .badge-peach {
+      background: #ffedd5;
+      color: #c2410c;
+      border-color: #fdba74;
+    }
+
     .badge-ownz {
-      background: rgba(245, 158, 11, 0.16);
-      color: #fbbf24;
-      border-color: rgba(251, 191, 36, 0.4);
+      background: #fef3c7;
+      color: #b45309;
+      border-color: #fcd34d;
     }
 
     .badge-admin {
-      background: rgba(99, 102, 241, 0.18);
-      color: #a5b4fc;
-      border-color: rgba(129, 140, 248, 0.45);
+      background: #fae8ff;
+      color: #86198f;
+      border-color: #f0abfc;
     }
 
     h1 {
       font-size: 22px;
       margin-bottom: 8px;
+      color: #4a192c;
     }
 
     h2 {
       font-size: 17px;
-      color: var(--accent);
+      color: #db2777;
       margin-bottom: 12px;
     }
 
     h3 {
       font-size: 15px;
-      color: #e2e8f0;
+      color: #6b2140;
       margin-bottom: 10px;
     }
 
     .desc {
       font-size: 13.5px;
-      color: var(--text-muted);
+      color: var(--text-muted-cute);
       line-height: 1.55;
       margin-bottom: 18px;
     }
@@ -154,8 +174,9 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      color: var(--text-muted);
+      color: var(--text-muted-cute);
       font-size: 12px;
+      font-weight: 600;
       margin: 18px 0;
     }
 
@@ -163,8 +184,8 @@
     .divider::after {
       content: "";
       flex: 1;
-      height: 1px;
-      background: var(--border);
+      height: 1.5px;
+      background: rgba(244, 114, 182, 0.25);
     }
 
     .form-grid {
@@ -187,8 +208,8 @@
     label {
       display: block;
       font-size: 12.5px;
-      font-weight: 600;
-      color: #e2e8f0;
+      font-weight: 700;
+      color: #5b2138;
       margin-bottom: 6px;
     }
 
@@ -199,19 +220,20 @@
     textarea {
       width: 100%;
       padding: 11px 13px;
-      border-radius: 10px;
-      border: 1px solid #334155;
-      background: #0b1120;
-      color: #ffffff;
+      border-radius: 14px;
+      border: 1.5px solid #f9a8d4;
+      background: #fff8f7;
+      color: #4a192c;
       font-size: 13.5px;
       outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus,
     select:focus,
     textarea:focus {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14);
+      border-color: #ec4899;
+      box-shadow: 0 0 0 3px rgba(244, 114, 182, 0.22);
     }
 
     textarea {
@@ -224,13 +246,18 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      padding: 10px 14px;
-      border-radius: 10px;
+      padding: 10px 15px;
+      border-radius: 14px;
       border: none;
       font-size: 13px;
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
+      transition: transform 0.12s, box-shadow 0.2s;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
     }
 
     .btn-full {
@@ -240,41 +267,43 @@
     }
 
     .btn-sm {
-      padding: 7px 11px;
+      padding: 7px 12px;
       font-size: 12px;
-      border-radius: 8px;
+      border-radius: 12px;
     }
 
-    .btn-primary {
-      background: linear-gradient(90deg, #0284c7, #4f46e5);
+    .btn-cute {
+      background: linear-gradient(90deg, #fb7185, #ec4899);
       color: #fff;
+      box-shadow: 0 6px 16px rgba(236, 72, 153, 0.28);
     }
 
     .btn-success {
-      background: linear-gradient(90deg, #10b981, #059669);
+      background: linear-gradient(90deg, #fb923c, #ec4899);
       color: #fff;
+      box-shadow: 0 6px 16px rgba(251, 146, 60, 0.28);
     }
 
     .btn-danger {
-      background: rgba(239, 68, 68, 0.18);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
+      background: #ffe4e6;
+      color: #be123c;
+      border: 1px solid #fda4af;
     }
 
     .btn-warning {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-      border: 1px solid rgba(245, 158, 11, 0.4);
+      background: #ffedd5;
+      color: #c2410c;
+      border: 1px solid #fdba74;
     }
 
     .btn-outline {
-      background: rgba(30, 41, 59, 0.85);
-      color: #e2e8f0;
-      border: 1px solid #334155;
+      background: #fff5f7;
+      color: #6b2140;
+      border: 1.5px solid #f9a8d4;
     }
 
     .btn-discord {
-      background: var(--discord);
+      background: linear-gradient(90deg, #818cf8, #6366f1);
       color: #fff;
     }
 
@@ -283,16 +312,16 @@
       flex-direction: column;
       align-items: center;
       gap: 10px;
-      padding: 14px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.72);
-      border: 1px dashed rgba(148, 163, 184, 0.28);
+      padding: 15px;
+      border-radius: 18px;
+      background: #fff5f5;
+      border: 1.5px dashed #f472b6;
     }
 
     .ownz-trigger-wrap {
       margin-top: 16px;
       padding-top: 14px;
-      border-top: 1px solid var(--border);
+      border-top: 1.5px dashed rgba(244, 114, 182, 0.35);
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -302,59 +331,62 @@
 
     .alert {
       margin-top: 12px;
-      padding: 10px 12px;
-      border-radius: 10px;
+      padding: 11px 13px;
+      border-radius: 14px;
       font-size: 12.5px;
+      font-weight: 600;
       line-height: 1.45;
     }
 
     .alert-success {
-      background: rgba(16, 185, 129, 0.15);
-      border: 1px solid rgba(52, 211, 153, 0.4);
-      color: #6ee7b7;
+      background: #dcfce7;
+      border: 1px solid #86efac;
+      color: #166534;
     }
 
     .alert-error {
-      background: rgba(239, 68, 68, 0.15);
-      border: 1px solid rgba(248, 113, 113, 0.4);
-      color: #fca5a5;
+      background: #ffe4e6;
+      border: 1px solid #fda4af;
+      color: #9f1239;
     }
 
     .alert-info {
-      background: rgba(56, 189, 248, 0.14);
-      border: 1px solid rgba(56, 189, 248, 0.35);
-      color: #7dd3fc;
+      background: #ffedd5;
+      border: 1px solid #fdba74;
+      color: #9a3412;
     }
 
     .info-banner {
-      background: rgba(15, 23, 42, 0.8);
-      border-left: 3px solid var(--accent);
+      background: #fff5f2;
+      border-left: 4px solid #f472b6;
       padding: 13px 14px;
-      border-radius: 10px;
+      border-radius: 14px;
       font-size: 13px;
       line-height: 1.55;
-      color: #e2e8f0;
+      color: #5b2138;
       margin-bottom: 14px;
     }
 
     .price-box {
-      background: rgba(245, 158, 11, 0.13);
-      border: 1px solid rgba(251, 191, 36, 0.38);
-      color: #fde68a;
+      background: linear-gradient(90deg, #ffedd5, #fce7f3);
+      border: 1.5px solid #f9a8d4;
+      color: #9d174d;
       padding: 11px 14px;
-      border-radius: 10px;
+      border-radius: 14px;
       font-size: 13px;
-      font-weight: 600;
+      font-weight: 700;
       margin-bottom: 14px;
+      text-align: center;
     }
 
     .discord-box {
-      background: rgba(88, 101, 242, 0.14);
-      border: 1px solid rgba(88, 101, 242, 0.42);
+      background: #fdf2f8;
+      border: 1.5px solid #f472b6;
       padding: 13px 14px;
-      border-radius: 10px;
+      border-radius: 14px;
       margin-bottom: 16px;
       font-size: 13px;
+      color: #4a192c;
       line-height: 1.5;
     }
 
@@ -364,17 +396,17 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: #0b1120;
-      border: 1px solid #334155;
+      background: #fff0f3;
+      border: 1.5px solid #f9a8d4;
       padding: 10px 14px;
-      border-radius: 12px;
+      border-radius: 16px;
       margin-bottom: 16px;
       font-size: 12.5px;
     }
 
     .session-user {
-      color: var(--accent);
-      font-weight: 700;
+      color: #be185d;
+      font-weight: 800;
       word-break: break-all;
     }
 
@@ -389,21 +421,22 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: #0b1120;
-      border: 1px solid #334155;
-      padding: 6px 10px;
+      background: #fff5f7;
+      border: 1px solid #f9a8d4;
+      padding: 6px 11px;
       border-radius: 999px;
       font-size: 12px;
-      color: #e2e8f0;
+      color: #4a192c;
     }
 
     .record-card {
-      background: #0b1120;
-      border: 1px solid #334155;
-      border-radius: 12px;
+      background: #fff8f8;
+      border: 1.5px solid #fbcfe8;
+      border-radius: 16px;
       padding: 14px;
       margin-bottom: 12px;
       font-size: 13px;
+      color: #4a192c;
       line-height: 1.55;
     }
 
@@ -415,9 +448,9 @@
       gap: 6px;
       padding-bottom: 8px;
       margin-bottom: 8px;
-      border-bottom: 1px solid #1e293b;
+      border-bottom: 1px dashed #f9a8d4;
       font-size: 11.5px;
-      color: var(--text-muted);
+      color: var(--text-muted-cute);
     }
 
     .record-field {
@@ -426,26 +459,26 @@
     }
 
     .record-field strong {
-      color: var(--accent);
+      color: #be185d;
     }
 
     .terms-box {
-      background: #0b1120;
-      border: 1px solid #334155;
-      border-radius: 12px;
-      padding: 14px;
-      font-size: 12.5px;
-      color: #cbd5e1;
-      line-height: 1.6;
+      background: #fff8f8;
+      border: 1.5px solid #fbcfe8;
+      border-radius: 16px;
+      padding: 15px;
+      font-size: 13px;
+      color: #4a192c;
+      line-height: 1.65;
     }
 
     .terms-box ul {
       padding-left: 18px;
-      margin-top: 6px;
+      margin-top: 8px;
     }
 
     .terms-box li {
-      margin-bottom: 6px;
+      margin-bottom: 7px;
     }
 
     .checkbox-row {
@@ -453,7 +486,7 @@
       align-items: flex-start;
       gap: 9px;
       font-size: 12.5px;
-      color: #cbd5e1;
+      color: #5b2138;
       margin-bottom: 14px;
     }
 
@@ -464,7 +497,7 @@
 
     .empty-state {
       text-align: center;
-      color: var(--text-muted);
+      color: var(--text-muted-cute);
       font-size: 13px;
       padding: 16px 8px;
     }
@@ -480,32 +513,32 @@
     <!-- TOP BAR -->
     <div class="top-nav">
       <div class="brand-box" onclick="navigateToHomeDashboard()">
-        <div class="brand-logo">EM</div>
+        <div class="brand-logo">♡</div>
         <div>
-          <div class="brand-title">Earnmoney Official</div>
-          <div class="brand-sub">Trusted Selling Website</div>
+          <div class="brand-title">Earnmoney Official (｡•̀ᴗ-)✧</div>
+          <div class="brand-sub">Cute & Trusted Selling Website ♡</div>
         </div>
       </div>
       <div class="nav-actions">
         <button type="button" class="btn btn-outline btn-sm" onclick="openTermsView()">
-          Terms & Conditions
+          Terms & Conditions ♡
         </button>
         <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzGate()">
-          Ownz
+          Ownz ( •̀ ω •́ )✧
         </button>
       </div>
     </div>
 
     <!-- VIEW 1: SIGN-IN PORTAL -->
     <div id="viewAuth" class="card">
-      <div class="badge">OFFICIAL ACCESS PORTAL</div>
-      <h1>Sign In to Earnmoney Official</h1>
+      <div class="badge badge-peach">PEACH & PINK OFFICIAL PORTAL ♡</div>
+      <h1>Welcome to Earnmoney Official (๑˃̵ᴗ˂̵)و</h1>
       <p class="desc">
-        Welcome to <strong>Earnmoney Official Trusted Selling Website</strong>. Sign in to be redirected to your dedicated dashboard.
+        Sign in to <strong>Earnmoney Official Trusted Selling Website</strong> and get redirected to your cute dashboard ♡
       </p>
 
       <div class="google-wrap">
-        <div style="font-size: 12.5px; font-weight: 600; color: #e2e8f0;">Continue with Google</div>
+        <div style="font-size: 13px; font-weight: 700; color: #be185d;">Continue with Google (｡♥‿♥｡)</div>
         <div
           id="g_id_onload"
           data-client_id="1052979435347-abp710vkagqin6p7e1atec75tn260ch7.apps.googleusercontent.com"
@@ -524,40 +557,40 @@
           data-logo_alignment="left"
         ></div>
         <button type="button" class="btn btn-outline btn-sm" onclick="openUserDashboardDirect()">
-          Open User Dashboard
+          Open User Dashboard (｡•̀ᴗ-)✧
         </button>
       </div>
 
-      <div class="divider">OR SIGN IN WITH EMAIL</div>
+      <div class="divider">♡ OR SIGN IN WITH EMAIL ♡</div>
 
       <form id="emailLoginForm" onsubmit="handleEmailSignIn(event)">
         <div class="form-group">
-          <label for="loginEmail">Email</label>
+          <label for="loginEmail">Email ♡</label>
           <input
             type="email"
             id="loginEmail"
-            placeholder="Enter your email address"
+            placeholder="Enter your cute email..."
             required
           />
         </div>
 
         <div class="form-group">
-          <label for="loginPassword">Password</label>
+          <label for="loginPassword">Password ♡</label>
           <input
             type="password"
             id="loginPassword"
-            placeholder="Enter your password"
+            placeholder="Enter your password..."
             required
           />
         </div>
 
-        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        <button type="submit" class="btn btn-cute btn-full">Sign In (๑•́ ₃ •̀๑)♡</button>
       </form>
 
       <div id="authMessage"></div>
 
       <div class="ownz-trigger-wrap">
-        <span style="font-size: 12px; color: var(--text-muted);">Owner Control Access:</span>
+        <span style="font-size: 12px; color: var(--text-muted-cute);">Owner Control Access ( •̀ ω •́ )✧:</span>
         <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzGate()">
           Ownz
         </button>
@@ -567,26 +600,26 @@
     <!-- VIEW 2: USER SELLING DASHBOARD -->
     <div id="viewUserDashboard" class="card hidden">
       <div class="session-bar">
-        <div>User Dashboard • <span id="userSessionLabel" class="session-user"></span></div>
+        <div>User Dashboard ♡ • <span id="userSessionLabel" class="session-user"></span></div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzGate()">Ownz</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="signOutAll()">Sign Out</button>
         </div>
       </div>
 
-      <div class="badge">USER SELLING DASHBOARD</div>
-      <h1>Earnmoney Official Trusted Selling Website</h1>
+      <div class="badge">USER SELLING DASHBOARD (｡•̀ᴗ-)✧</div>
+      <h1>Earnmoney Official Trusted Selling Website ♡</h1>
 
       <div class="info-banner">
-        <strong>About Earnmoney Official:</strong> Trusted selling platform where you submit detailed product listings and continue payment through our official Discord server. Submitted forms are sent privately to Ownz/Admin review.
+        <strong>About Earnmoney Official:</strong> A sweet & trusted selling website where you can submit detailed product forms and continue payment via our official Discord server. Submitted forms are sent privately to Ownz/Admin review ♡
       </div>
 
       <div class="price-box">
-        Price is 10 rs in occasion we upgrade that
+        ♡ Price is 10 rs in occasion we upgrade that (｡♥‿♥｡)
       </div>
 
       <div class="discord-box">
-        <div><strong>Official Discord Server for Payment:</strong></div>
+        <div><strong>Official Discord Server for Payment (๑˃̵ᴗ˂̵)و:</strong></div>
         <div>Join the officls discord server forN continue you're payment</div>
         <div style="margin-top: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center;">
           <a
@@ -595,28 +628,28 @@
             rel="noopener noreferrer"
             class="btn btn-discord btn-sm"
           >
-            Join Official Discord Server
+            Join Discord ♡
           </a>
-          <span style="font-size: 12px; color: #c7d2fe;">https://discord.gg/yw7FbWKyT</span>
+          <span style="font-size: 12px; color: #9d174d; font-weight: 600;">https://discord.gg/yw7FbWKyT</span>
         </div>
       </div>
 
-      <h2>Selling Your Product — Detailed Form</h2>
+      <h2>Selling Your Product — Detailed Form ♡</h2>
 
       <form id="detailedSellForm" onsubmit="handleProductSubmit(event)">
         <div class="form-grid">
           <div class="form-group">
-            <label for="productName">What is your product - *</label>
+            <label for="productName">What is your product - * ♡</label>
             <input
               type="text"
               id="productName"
-              placeholder="e.g., Email / Account / Digital Item"
+              placeholder="e.g., Email / Account / Cute Item..."
               required
             />
           </div>
 
           <div class="form-group">
-            <label for="productCategory">Product Category -</label>
+            <label for="productCategory">Product Category - ♡</label>
             <select id="productCategory">
               <option value="Email / Account">Email / Account</option>
               <option value="Digital Service / Bot">Digital Service / Bot</option>
@@ -628,28 +661,28 @@
 
         <div class="form-grid">
           <div class="form-group">
-            <label for="productPrice">Price / Offer -</label>
+            <label for="productPrice">Price / Offer - ♡</label>
             <input
               type="text"
               id="productPrice"
-              value="10 rs (in occasion we upgrade that)"
+              value="10 rs in occasion we upgrade that"
               placeholder="Enter price"
             />
           </div>
 
           <div class="form-group">
-            <label for="productPassword">If any need kind of password enter password -</label>
+            <label for="productPassword">If any need kind of password enter password - ♡</label>
             <input
               type="text"
               id="productPassword"
-              placeholder="Enter password or write 'None'"
+              placeholder="Enter password or 'None'..."
             />
           </div>
         </div>
 
         <div class="form-grid">
           <div class="form-group">
-            <label for="sellerContact">Your Discord Username / Contact -</label>
+            <label for="sellerContact">Your Discord Username / Contact - ♡</label>
             <input
               type="text"
               id="sellerContact"
@@ -658,7 +691,7 @@
           </div>
 
           <div class="form-group">
-            <label for="deliveryType">Delivery / Payment Status -</label>
+            <label for="deliveryType">Delivery / Payment Status - ♡</label>
             <select id="deliveryType">
               <option value="Pending Discord Payment">Pending Discord Payment</option>
               <option value="Ready for Verification">Ready for Verification</option>
@@ -668,26 +701,26 @@
         </div>
 
         <div class="form-group">
-          <label for="productDetails">Full Product Details & Text -</label>
+          <label for="productDetails">Full Product Details & Text - ♡</label>
           <textarea
             id="productDetails"
-            placeholder="Write complete details, terms, text, or instructions about your product..."
+            placeholder="Write complete details, text, or notes about your product (｡•̀ᴗ-)✧..."
           ></textarea>
         </div>
 
         <div class="checkbox-row">
           <input type="checkbox" id="acceptTermsBox" required />
-          <label for="acceptTermsBox" style="margin-bottom: 0; font-weight: 500;">
-            I agree to the <a href="#" onclick="openTermsFromLink(event)" style="color: var(--accent);">Terms and Conditions of Earnmoney Official</a>.
+          <label for="acceptTermsBox" style="margin-bottom: 0; font-weight: 600;">
+            I agree to the <a href="#" onclick="openTermsFromLink(event)" style="color: #db2777;">Terms and Conditions of Earnmoney Official</a> ♡
           </label>
         </div>
 
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
           <button type="submit" class="btn btn-success" style="flex: 2; min-width: 180px;">
-            Submit This
+            Submit This (๑˃̵ᴗ˂̵)و
           </button>
           <button type="reset" class="btn btn-outline" style="flex: 1;">
-            Reset Form
+            Reset ♡
           </button>
         </div>
       </form>
@@ -698,7 +731,7 @@
     <!-- VIEW 3: ADMIN DASHBOARD -->
     <div id="viewAdminDashboard" class="card hidden">
       <div class="session-bar">
-        <div>Admin Dashboard • <span id="adminSessionLabel" class="session-user"></span></div>
+        <div>Admin Dashboard ( •̀ ω •́ )✧ • <span id="adminSessionLabel" class="session-user"></span></div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
           <button type="button" class="btn btn-outline btn-sm" onclick="switchView('viewUserDashboard')">User Form View</button>
           <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzGate()">Ownz</button>
@@ -706,22 +739,23 @@
         </div>
       </div>
 
-      <div class="badge badge-admin">ADMIN DASHBOARD</div>
-      <h1>Earnmoney Admin Console</h1>
-      <p class="desc">View submitted product forms assigned for admin/owner review.</p>
+      <div class="badge badge-admin">ADMIN DASHBOARD ♡</div>
+      <h1>Earnmoney Admin Console (｡•̀ᴗ-)✧</h1>
+      <p class="desc">Review submitted product forms privately here ♡</p>
 
       <div id="adminFormsList"></div>
     </div>
 
     <!-- VIEW 4: OWNZ CODE GATE -->
     <div id="viewOwnzCode" class="card hidden">
-      <div class="badge badge-ownz">OWNZ SECURITY GATE</div>
-      <h2>Enter Ownz Access Code</h2>
-      <p class="desc">Enter the Ownz code to open the Ownz Master Dashboard.</p>
+      <div class="badge badge-ownz">OWNZ SECURITY GATE ( •̀ ω •́ )✧</div>
+      <h2>Enter Ownz Access Code ♡</h2>
+      <p class="desc">Enter the Ownz code to unlock the Ownz Master
+         Dashboard.</p>
 
       <form onsubmit="verifyOwnzCode(event)">
         <div class="form-group">
-          <label for="ownzCodeInput">Ownz Code</label>
+          <label for="ownzCodeInput">Ownz Code ♡</label>
           <input
             type="password"
             id="ownzCodeInput"
@@ -730,7 +764,7 @@
           />
         </div>
         <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="submit" class="btn btn-warning" style="flex: 1;">Open Ownz Dashboard</button>
+          <button type="submit" class="btn btn-warning" style="flex: 1;">Open Ownz Dashboard ♡</button>
           <button type="button" class="btn btn-outline" onclick="navigateToHomeDashboard()">Back</button>
         </div>
       </form>
@@ -740,19 +774,18 @@
     <!-- VIEW 5: OWNZ MASTER DASHBOARD -->
     <div id="viewOwnzDashboard" class="card hidden">
       <div class="session-bar">
-        <div><span class="badge badge-ownz" style="margin-bottom: 0;">OWNZ MASTER DASHBOARD</span></div>
+        <div><span class="badge badge-ownz" style="margin-bottom: 0;">OWNZ MASTER DASHBOARD ( •̀ ω •́ )✧</span></div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-outline btn-sm" onclick="switchView('viewUse
-                      <button type="button" class="btn btn-outline btn-sm" onclick="switchView('viewUserDashboard')">User Dashboard</button>
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchView('viewUserDashboard')">User Dashboard</button>
           <button type="button" class="btn btn-danger btn-sm" onclick="lockOwnzAndExit()">Lock Ownz</button>
         </div>
       </div>
 
-      <h2>Ownz Control Panel</h2>
-      <p class="desc">Manage admins, blacklist users, and view all submitted forms (not shown publicly).</p>
+      <h2>Ownz Control Panel ♡</h2>
+      <p class="desc">Add/remove admins, blacklist users, and check submitted forms privately (not shown publicly).</p>
 
       <div class="record-card">
-        <h3>Add Admin</h3>
+        <h3>Add Admin (｡•̀ᴗ-)✧</h3>
         <form onsubmit="addAdmin(event)" style="display: flex; gap: 8px; flex-wrap: wrap;">
           <input
             type="email"
@@ -761,13 +794,13 @@
             style="flex: 1; min-width: 190px;"
             required
           />
-          <button type="submit" class="btn btn-success btn-sm">Add Admin</button>
+          <button type="submit" class="btn btn-success btn-sm">Add Admin ♡</button>
         </form>
         <div id="adminsList" class="tag-list"></div>
       </div>
 
       <div class="record-card">
-        <h3>Blacklist User</h3>
+        <h3>Blacklist User ( •̀ ω •́ )✧</h3>
         <form onsubmit="addBlacklist(event)" style="display: flex; gap: 8px; flex-wrap: wrap;">
           <input
             type="email"
@@ -783,7 +816,7 @@
 
       <div class="record-card">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-          <h3 style="margin-bottom: 0;">Submitted Forms (Ownz Private View)</h3>
+          <h3 style="margin-bottom: 0;">Submitted Forms (Ownz Private View) ♡</h3>
           <button type="button" class="btn btn-danger btn-sm" onclick="clearAllRecords()">Clear All</button>
         </div>
         <div id="ownzFormsList"></div>
@@ -793,18 +826,18 @@
     <!-- VIEW 6: TERMS AND CONDITIONS -->
     <div id="viewTerms" class="card hidden">
       <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
-        <div class="badge" style="margin-bottom: 0;">OFFICIAL POLICY</div>
+        <div class="badge" style="margin-bottom: 0;">OFFICIAL POLICY ♡</div>
         <button type="button" class="btn btn-outline btn-sm" onclick="navigateToHomeDashboard()">Back to Dashboard</button>
       </div>
-      <h1>Terms and Conditions of This Website</h1>
+      <h1>Terms and Conditions of This Website (｡•̀ᴗ-)✧</h1>
       <div class="terms-box">
-        <p><strong>Earnmoney Official Trusted Selling Website — Terms & Conditions:</strong></p>
+        <p><strong>Earnmoney Official Trusted Selling Website — Terms & Conditions ♡:</strong></p>
         <ul>
-          <li><strong>Pricing Policy:</strong> Standard listing/service price is <strong>10 rs</strong>, and during special occasions we may upgrade that price.</li>
-          <li><strong>Payment Process:</strong> To continue payment, join the official Discord server (<strong>https://discord.gg/yw7FbWKyT</strong>) and coordinate with staff/owner.</li>
-          <li><strong>Privacy of Submitted Forms:</strong> Submitted forms are not displayed publicly to all visitors; they are only accessible inside Ownz/Admin review panels.</li>
-          <li><strong>Accurate Details:</strong> Users must submit genuine product info, text details, and accurate password info where needed.</li>
-          <li><strong>Moderation & Blacklist:</strong> Rule violations, spam, or fake submissions may lead to blacklisting.</li>
+          <li><strong>Pricing Policy:</strong> Standard price is <strong>10 rs</strong>, and in special occasions we upgrade that price ♡</li>
+          <li><strong>Payment Process:</strong> Join the official Discord server (<strong>https://discord.gg/yw7FbWKyT</strong>) to continue your payment (๑˃̵ᴗ˂̵)و</li>
+          <li><strong>Private Form Review:</strong> Submitted forms are not shown publicly to all visitors; only Ownz/Admin panels can review them.</li>
+          <li><strong>Honest Details:</strong> Please enter valid product details, text info, and password details when required.</li>
+          <li><strong>Moderation & Blacklist:</strong> Spam, fake entries, or rule breaking can result in blacklisting by Ownz.</li>
         </ul>
       </div>
     </div>
@@ -823,15 +856,14 @@
     ];
 
     const KEYS = {
-      session: "em_v3_session",
-      records: "em_v3_records",
-      admins: "em_v3_admins",
-      blacklist: "em_v3_blacklist",
-      ownzUnlocked: "em_v3_ownz_unlocked"
+      session: "em_cute_v1_session",
+      records: "em_cute_v1_records",
+      admins: "em_cute_v1_admins",
+      blacklist: "em_cute_v1_blacklist",
+      ownzUnlocked: "em_cute_v1_ownz_unlocked"
     };
 
     let currentSession = null;
-    let previousView = "viewAuth";
 
     function loadJson(key, fallback) {
       try {
@@ -877,19 +909,7 @@
       el.innerHTML = `<div class="alert ${cls}">${escapeHtml(text)}</div>`;
     }
 
-    function getActiveViewId() {
-      for (const id of ALL_VIEWS) {
-        const el = document.getElementById(id);
-        if (el && !el.classList.contains("hidden")) return id;
-      }
-      return "viewAuth";
-    }
-
     function switchView(targetViewId) {
-      const current = getActiveViewId();
-      if (current !== targetViewId && targetViewId !== "viewOwnzCode" && targetViewId !== "viewTerms") {
-        previousView = current;
-      }
       for (const id of ALL_VIEWS) {
         const el = document.getElementById(id);
         if (!el) continue;
@@ -906,7 +926,7 @@
 
     function routeAuthenticatedUser(sessionObj) {
       if (sessionObj && sessionObj.email && isBlacklisted(sessionObj.email)) {
-        setAlert("authMessage", "error", "Access Denied: This email is blacklisted.");
+        setAlert("authMessage", "error", "Access Denied: This email is blacklisted ( •̀ ω •́ )✧");
         switchView("viewAuth");
         return;
       }
@@ -977,7 +997,7 @@
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const password = document.getElementById("loginPassword").value;
       if (!email || !password) {
-        setAlert("authMessage", "error", "Please enter both email and password.");
+        setAlert("authMessage", "error", "Please enter both email and password ♡");
         return;
       }
       routeAuthenticatedUser({
@@ -993,7 +1013,7 @@
       try {
         localStorage.removeItem(KEYS.session);
       } catch (e) {}
-      setAlert("authMessage", "info", "Signed out successfully.");
+      setAlert("authMessage", "info", "Signed out! Bye bye ♡");
       switchView("viewAuth");
     }
 
@@ -1016,7 +1036,7 @@
         document.getElementById("ownzCodeInput").value = "";
         switchView("viewOwnzDashboard");
       } else {
-        setAlert("ownzCodeMessage", "error", "Incorrect Ownz code.");
+        setAlert("ownzCodeMessage", "error", "Oops! Wrong Ownz code ( •̀ ω •́ )✧");
       }
     }
 
@@ -1064,7 +1084,7 @@
 
       if (currentSession && currentSession.email && currentSession.email.toLowerCase() === email) {
         signOutAll();
-        setAlert("authMessage", "error", `${email} has been blacklisted.`);
+        setAlert("authMessage", "error", `${email} has been blacklisted ♡`);
       }
     }
 
@@ -1079,7 +1099,7 @@
       const el = document.getElementById("adminsList");
       if (!el) return;
       if (admins.length === 0) {
-        el.innerHTML = `<span style="font-size: 12px; color: var(--text-muted);">No admins added yet.</span>`;
+        el.innerHTML = `<span style="font-size: 12px; color: var(--text-muted-cute);">No admins added yet ♡</span>`;
         return;
       }
       el.innerHTML = admins
@@ -1099,7 +1119,7 @@
       const el = document.getElementById("blacklistList");
       if (!el) return;
       if (list.length === 0) {
-        el.innerHTML = `<span style="font-size: 12px; color: var(--text-muted);">No blacklisted users.</span>`;
+        el.innerHTML = `<span style="font-size: 12px; color: var(--text-muted-cute);">No blacklisted users ♡</span>`;
         return;
       }
       el.innerHTML = list
@@ -1116,7 +1136,7 @@
 
     function buildRecordCardsHtml(records, allowDelete) {
       if (!records || records.length === 0) {
-        return `<div class="empty-state">No submitted forms yet.</div>`;
+        return `<div class="empty-state">No submitted forms yet (｡•̀ᴗ-)✧</div>`;
       }
       return records
         .map(
@@ -1175,20 +1195,20 @@
     function handleProductSubmit(event) {
       event.preventDefault();
       if (currentSession && currentSession.email && isBlacklisted(currentSession.email)) {
-        setAlert("submitStatusMsg", "error", "You are blacklisted and cannot submit forms.");
+        setAlert("submitStatusMsg", "error", "You are blacklisted and cannot submit forms ( •̀ ω •́ )✧");
         return;
       }
 
       const product = document.getElementById("productName").value.trim();
       const category = document.getElementById("productCategory").value;
-      const price = document.getElementById("productPrice").value.trim() || "10 rs (in occasion we upgrade that)";
+      const price = document.getElementById("productPrice").value.trim() || "10 rs in occasion we upgrade that";
       const password = document.getElementById("productPassword").value.trim() || "None";
       const contact = document.getElementById("sellerContact").value.trim() || "Not specified";
       const status = document.getElementById("deliveryType").value;
       const details = document.getElementById("productDetails").value.trim() || "No additional text";
 
       if (!product) {
-        setAlert("submitStatusMsg", "error", "Please enter what your product is.");
+        setAlert("submitStatusMsg", "error", "Please enter your product name ♡");
         return;
       }
 
@@ -1211,12 +1231,12 @@
       saveJson(KEYS.records, records);
 
       document.getElementById("detailedSellForm").reset();
-      document.getElementById("productPrice").value = "10 rs (in occasion we upgrade that)";
+      document.getElementById("productPrice").value = "10 rs in occasion we upgrade that";
 
       setAlert(
         "submitStatusMsg",
         "success",
-        "Form submitted privately for Ownz/Admin review! Join https://discord.gg/yw7FbWKyT to continue payment."
+        "Yay! Submitted privately for Ownz/Admin review (๑˃̵ᴗ˂̵)و Join https://discord.gg/yw7FbWKyT to continue payment ♡"
       );
     }
 
