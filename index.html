@@ -9,7 +9,6 @@
     :root {
       --bg-dark: #070b14;
       --bg-card: #111827;
-      --bg-card-2: #1a2336;
       --border: rgba(148, 163, 184, 0.18);
       --text-main: #f8fafc;
       --text-muted: #94a3b8;
@@ -40,7 +39,7 @@
 
     .app-shell {
       width: 100%;
-      max-width: 640px;
+      max-width: 620px;
       margin: 10px auto 40px;
     }
 
@@ -50,18 +49,18 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      background: rgba(17, 24, 39, 0.9);
+      background: rgba(17, 24, 39, 0.92);
       border: 1px solid var(--border);
       padding: 12px 16px;
       border-radius: 14px;
       margin-bottom: 16px;
-      backdrop-filter: blur(10px);
     }
 
     .brand-box {
       display: flex;
       align-items: center;
       gap: 10px;
+      cursor: pointer;
     }
 
     .brand-logo {
@@ -80,7 +79,6 @@
     .brand-title {
       font-size: 15px;
       font-weight: 700;
-      line-height: 1.2;
     }
 
     .brand-sub {
@@ -95,7 +93,7 @@
     }
 
     .card {
-      background: rgba(17, 24, 39, 0.94);
+      background: rgba(17, 24, 39, 0.95);
       border: 1px solid var(--border);
       border-radius: 18px;
       padding: 24px 20px;
@@ -120,6 +118,12 @@
       background: rgba(245, 158, 11, 0.16);
       color: #fbbf24;
       border-color: rgba(251, 191, 36, 0.4);
+    }
+
+    .badge-admin {
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+      border-color: rgba(129, 140, 248, 0.45);
     }
 
     h1 {
@@ -201,7 +205,6 @@
       color: #ffffff;
       font-size: 13.5px;
       outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
     }
 
     input:focus,
@@ -228,11 +231,6 @@
       font-weight: 700;
       cursor: pointer;
       text-decoration: none;
-      transition: transform 0.12s, opacity 0.2s, background 0.2s;
-    }
-
-    .btn:active {
-      transform: scale(0.98);
     }
 
     .btn-full {
@@ -270,7 +268,7 @@
     }
 
     .btn-outline {
-      background: rgba(30, 41, 59, 0.8);
+      background: rgba(30, 41, 59, 0.85);
       color: #e2e8f0;
       border: 1px solid #334155;
     }
@@ -287,7 +285,7 @@
       gap: 10px;
       padding: 14px;
       border-radius: 12px;
-      background: rgba(15, 23, 42, 0.7);
+      background: rgba(15, 23, 42, 0.72);
       border: 1px dashed rgba(148, 163, 184, 0.28);
     }
 
@@ -479,9 +477,9 @@
 <body>
   <div class="app-shell">
 
-    <!-- TOP NAVIGATION BAR -->
+    <!-- TOP BAR -->
     <div class="top-nav">
-      <div class="brand-box">
+      <div class="brand-box" onclick="navigateToHomeDashboard()">
         <div class="brand-logo">EM</div>
         <div>
           <div class="brand-title">Earnmoney Official</div>
@@ -489,27 +487,23 @@
         </div>
       </div>
       <div class="nav-actions">
-        <button type="button" class="btn btn-outline btn-sm" onclick="scrollToSection('recordsCard')">
-          Submitted Forms
-        </button>
-        <button type="button" class="btn btn-outline btn-sm" onclick="toggleTermsSection()">
+        <button type="button" class="btn btn-outline btn-sm" onclick="openTermsView()">
           Terms & Conditions
         </button>
-        <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzCodePrompt()">
+        <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzGate()">
           Ownz
         </button>
       </div>
     </div>
 
-    <!-- AUTH / SIGN-IN CARD -->
-    <div id="authCard" class="card">
+    <!-- VIEW 1: SIGN-IN PORTAL -->
+    <div id="viewAuth" class="card">
       <div class="badge">OFFICIAL ACCESS PORTAL</div>
       <h1>Sign In to Earnmoney Official</h1>
       <p class="desc">
-        Welcome to <strong>Earnmoney Official Trusted Selling Website</strong>. Sign in using your Google account or Email & Password to submit products and view live records.
+        Welcome to <strong>Earnmoney Official Trusted Selling Website</strong>. Sign in to be redirected to your dedicated dashboard.
       </p>
 
-      <!-- Continue with Google -->
       <div class="google-wrap">
         <div style="font-size: 12.5px; font-weight: 600; color: #e2e8f0;">Continue with Google</div>
         <div
@@ -529,14 +523,13 @@
           data-size="large"
           data-logo_alignment="left"
         ></div>
-        <button type="button" class="btn btn-outline btn-sm" onclick="quickContinueDashboard()">
-          Open Selling Dashboard Directly
+        <button type="button" class="btn btn-outline btn-sm" onclick="openUserDashboardDirect()">
+          Open User Dashboard
         </button>
       </div>
 
       <div class="divider">OR SIGN IN WITH EMAIL</div>
 
-      <!-- Email + Password Sign In -->
       <form id="emailLoginForm" onsubmit="handleEmailSignIn(event)">
         <div class="form-group">
           <label for="loginEmail">Email</label>
@@ -563,105 +556,29 @@
 
       <div id="authMessage"></div>
 
-      <!-- Ownz Trigger -->
       <div class="ownz-trigger-wrap">
-        <span style="font-size: 12px; color: var(--text-muted);">Owner & Admin Access:</span>
-        <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzCodePrompt()">
+        <span style="font-size: 12px; color: var(--text-muted);">Owner Control Access:</span>
+        <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzGate()">
           Ownz
         </button>
       </div>
     </div>
 
-    <!-- OWNZ CODE VERIFICATION BOX -->
-    <div id="ownzCodeCard" class="card hidden">
-      <div class="badge badge-ownz">OWNZ SECURITY GATE</div>
-      <h2>Enter Ownz Access Code</h2>
-      <p class="desc">Enter the secret Ownz code to unlock the control panel (Admins, Blacklist, and All Submitted Forms).</p>
-
-      <form onsubmit="verifyOwnzCode(event)">
-        <div class="form-group">
-          <label for="ownzCodeInput">Ownz Code</label>
-          <input
-            type="password"
-            id="ownzCodeInput"
-            placeholder="Enter code..."
-            required
-          />
-        </div>
-        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-          <button type="submit" class="btn btn-warning" style="flex: 1;">Unlock Ownz Panel</button>
-          <button type="button" class="btn btn-outline" onclick="closeOwnzCodePrompt()">Cancel</button>
-        </div>
-      </form>
-      <div id="ownzCodeMessage"></div>
-    </div>
-
-    <!-- OWNZ CONTROL PANEL -->
-    <div id="ownzPanelCard" class="card hidden">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
-        <div class="badge badge-ownz" style="margin-bottom: 0;">OWNZ MASTER PANEL</div>
-        <button type="button" class="btn btn-danger btn-sm" onclick="lockOwnzPanel()">Lock Ownz Panel</button>
-      </div>
-      <h2>Ownz Management Console</h2>
-      <p class="desc">Add or remove admins, blacklist or unblacklist users, and inspect every submitted form.</p>
-
-      <!-- 1. Add Admin -->
-      <div class="record-card">
-        <h3>Add Admin</h3>
-        <form onsubmit="addAdmin(event)" style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input
-            type="email"
-            id="newAdminEmail"
-            placeholder="Enter admin email..."
-            style="flex: 1; min-width: 190px;"
-            required
-          />
-          <button type="submit" class="btn btn-success btn-sm">Add Admin</button>
-        </form>
-        <div id="adminsList" class="tag-list"></div>
-      </div>
-
-      <!-- 2. Blacklist User -->
-      <div class="record-card">
-        <h3>Blacklist User</h3>
-        <form onsubmit="addBlacklist(event)" style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <input
-            type="email"
-            id="blacklistEmail"
-            placeholder="Enter user email to blacklist..."
-            style="flex: 1; min-width: 190px;"
-            required
-          />
-          <button type="submit" class="btn btn-danger btn-sm">Blacklist User</button>
-        </form>
-        <div id="blacklistList" class="tag-list"></div>
-      </div>
-
-      <!-- 3. All Submitted Forms in Ownz Panel -->
-      <div class="record-card">
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-          <h3 style="margin-bottom: 0;">All Submitted Forms (Admin View)</h3>
-          <button type="button" class="btn btn-danger btn-sm" onclick="clearAllRecords()">Clear All Forms</button>
-        </div>
-        <div id="ownzFormsList"></div>
-      </div>
-    </div>
-
-    <!-- SELLING DASHBOARD (AFTER SIGN IN) -->
-    <div id="dashboardCard" class="card hidden">
+    <!-- VIEW 2: USER SELLING DASHBOARD -->
+    <div id="viewUserDashboard" class="card hidden">
       <div class="session-bar">
-        <div>Signed in as: <span id="activeUserLabel" class="session-user"></span></div>
+        <div>User Dashboard • <span id="userSessionLabel" class="session-user"></span></div>
         <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzCodePrompt()">Ownz</button>
-          <button type="button" class="btn btn-danger btn-sm" onclick="signOutUser()">Sign Out</button>
+          <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzGate()">Ownz</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="signOutAll()">Sign Out</button>
         </div>
       </div>
 
-      <div class="badge">OFFICIAL & TRUSTED PLATFORM</div>
+      <div class="badge">USER SELLING DASHBOARD</div>
       <h1>Earnmoney Official Trusted Selling Website</h1>
 
       <div class="info-banner">
-        <strong>About Earnmoney Official:</strong> A trusted selling website where verified users can submit detailed product listings, share required access/password details safely, and continue payment through our official Discord server.
+        <strong>About Earnmoney Official:</strong> Trusted selling platform where you submit detailed product listings and continue payment through our official Discord server. Submitted forms are sent privately to Ownz/Admin review.
       </div>
 
       <div class="price-box">
@@ -743,11 +660,6 @@
           <div class="form-group">
             <label for="deliveryType">Delivery / Payment Status -</label>
             <select id="deliveryType">
-                        </div>
-
-          <div class="form-group">
-            <label for="deliveryType">Delivery / Payment Status -</label>
-            <select id="deliveryType">
               <option value="Pending Discord Payment">Pending Discord Payment</option>
               <option value="Ready for Verification">Ready for Verification</option>
               <option value="Instant Details Provided">Instant Details Provided</option>
@@ -766,7 +678,7 @@
         <div class="checkbox-row">
           <input type="checkbox" id="acceptTermsBox" required />
           <label for="acceptTermsBox" style="margin-bottom: 0; font-weight: 500;">
-            I agree to the <a href="#termsCard" onclick="showTermsSection(event)" style="color: var(--accent);">Terms and Conditions of Earnmoney Official</a> and confirm my details are accurate.
+            I agree to the <a href="#" onclick="openTermsFromLink(event)" style="color: var(--accent);">Terms and Conditions of Earnmoney Official</a>.
           </label>
         </div>
 
@@ -783,32 +695,116 @@
       <div id="submitStatusMsg"></div>
     </div>
 
-    <!-- PUBLIC SUBMITTED FORMS RECORD -->
-    <div id="recordsCard" class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-        <h2 style="margin-bottom: 0;">Submitted Forms Record</h2>
-        <span class="badge" style="margin-bottom: 0;">PUBLIC TO ALL</span>
+    <!-- VIEW 3: ADMIN DASHBOARD -->
+    <div id="viewAdminDashboard" class="card hidden">
+      <div class="session-bar">
+        <div>Admin Dashboard • <span id="adminSessionLabel" class="session-user"></span></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchView('viewUserDashboard')">User Form View</button>
+          <button type="button" class="btn btn-warning btn-sm" onclick="openOwnzGate()">Ownz</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="signOutAll()">Sign Out</button>
+        </div>
       </div>
-      <p class="desc" style="margin-bottom: 14px;">
-        All submitted product forms and text details are displayed publicly below:
-      </p>
-      <div id="publicRecordsList"></div>
+
+      <div class="badge badge-admin">ADMIN DASHBOARD</div>
+      <h1>Earnmoney Admin Console</h1>
+      <p class="desc">View submitted product forms assigned for admin/owner review.</p>
+
+      <div id="adminFormsList"></div>
     </div>
 
-    <!-- TERMS AND CONDITIONS SECTION -->
-    <div id="termsCard" class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
-        <h2 style="margin-bottom: 0;">Terms and Conditions of This Website</h2>
-        <button type="button" class="btn btn-outline btn-sm" onclick="toggleTermsSection()">Hide / Show</button>
+    <!-- VIEW 4: OWNZ CODE GATE -->
+    <div id="viewOwnzCode" class="card hidden">
+      <div class="badge badge-ownz">OWNZ SECURITY GATE</div>
+      <h2>Enter Ownz Access Code</h2>
+      <p class="desc">Enter the Ownz code to open the Ownz Master Dashboard.</p>
+
+      <form onsubmit="verifyOwnzCode(event)">
+        <div class="form-group">
+          <label for="ownzCodeInput">Ownz Code</label>
+          <input
+            type="password"
+            id="ownzCodeInput"
+            placeholder="Enter Ownz code..."
+            required
+          />
+        </div>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button type="submit" class="btn btn-warning" style="flex: 1;">Open Ownz Dashboard</button>
+          <button type="button" class="btn btn-outline" onclick="navigateToHomeDashboard()">Back</button>
+        </div>
+      </form>
+      <div id="ownzCodeMessage"></div>
+    </div>
+
+    <!-- VIEW 5: OWNZ MASTER DASHBOARD -->
+    <div id="viewOwnzDashboard" class="card hidden">
+      <div class="session-bar">
+        <div><span class="badge badge-ownz" style="margin-bottom: 0;">OWNZ MASTER DASHBOARD</span></div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn btn-outline btn-sm" onclick="switchView('viewUse
+                      <button type="button" class="btn btn-outline btn-sm" onclick="switchView('viewUserDashboard')">User Dashboard</button>
+          <button type="button" class="btn btn-danger btn-sm" onclick="lockOwnzAndExit()">Lock Ownz</button>
+        </div>
       </div>
-      <div id="termsContent" class="terms-box">
+
+      <h2>Ownz Control Panel</h2>
+      <p class="desc">Manage admins, blacklist users, and view all submitted forms (not shown publicly).</p>
+
+      <div class="record-card">
+        <h3>Add Admin</h3>
+        <form onsubmit="addAdmin(event)" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <input
+            type="email"
+            id="newAdminEmail"
+            placeholder="Enter admin email..."
+            style="flex: 1; min-width: 190px;"
+            required
+          />
+          <button type="submit" class="btn btn-success btn-sm">Add Admin</button>
+        </form>
+        <div id="adminsList" class="tag-list"></div>
+      </div>
+
+      <div class="record-card">
+        <h3>Blacklist User</h3>
+        <form onsubmit="addBlacklist(event)" style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <input
+            type="email"
+            id="blacklistEmail"
+            placeholder="Enter user email to blacklist..."
+            style="flex: 1; min-width: 190px;"
+            required
+          />
+          <button type="submit" class="btn btn-danger btn-sm">Blacklist User</button>
+        </form>
+        <div id="blacklistList" class="tag-list"></div>
+      </div>
+
+      <div class="record-card">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 10px;">
+          <h3 style="margin-bottom: 0;">Submitted Forms (Ownz Private View)</h3>
+          <button type="button" class="btn btn-danger btn-sm" onclick="clearAllRecords()">Clear All</button>
+        </div>
+        <div id="ownzFormsList"></div>
+      </div>
+    </div>
+
+    <!-- VIEW 6: TERMS AND CONDITIONS -->
+    <div id="viewTerms" class="card hidden">
+      <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-bottom: 12px;">
+        <div class="badge" style="margin-bottom: 0;">OFFICIAL POLICY</div>
+        <button type="button" class="btn btn-outline btn-sm" onclick="navigateToHomeDashboard()">Back to Dashboard</button>
+      </div>
+      <h1>Terms and Conditions of This Website</h1>
+      <div class="terms-box">
         <p><strong>Earnmoney Official Trusted Selling Website — Terms & Conditions:</strong></p>
         <ul>
-          <li><strong>Pricing Policy:</strong> Standard listing/service price is <strong>10 rs</strong>, and during special occasions we may upgrade or revise that price.</li>
-          <li><strong>Payment & Verification:</strong> To continue payment and verification, users must join the official Discord server (<strong>https://discord.gg/yw7FbWKyT</strong>) and follow staff/admin instructions.</li>
-          <li><strong>Accurate Information:</strong> Sellers must provide genuine product details, valid text descriptions, and accurate password info where required.</li>
-          <li><strong>Public Visibility:</strong> Submitted form entries and text details may be visible publicly on the Submitted Forms Record and reviewed in the Ownz Panel.</li>
-          <li><strong>Moderation & Blacklist:</strong> Fraudulent activity, spam, or rule violations can result in immediate blacklisting by Ownz or Admins.</li>
+          <li><strong>Pricing Policy:</strong> Standard listing/service price is <strong>10 rs</strong>, and during special occasions we may upgrade that price.</li>
+          <li><strong>Payment Process:</strong> To continue payment, join the official Discord server (<strong>https://discord.gg/yw7FbWKyT</strong>) and coordinate with staff/owner.</li>
+          <li><strong>Privacy of Submitted Forms:</strong> Submitted forms are not displayed publicly to all visitors; they are only accessible inside Ownz/Admin review panels.</li>
+          <li><strong>Accurate Details:</strong> Users must submit genuine product info, text details, and accurate password info where needed.</li>
+          <li><strong>Moderation & Blacklist:</strong> Rule violations, spam, or fake submissions may lead to blacklisting.</li>
         </ul>
       </div>
     </div>
@@ -817,15 +813,25 @@
 
   <script>
     const OWNZ_SECRET_CODE = "20102015";
+    const ALL_VIEWS = [
+      "viewAuth",
+      "viewUserDashboard",
+      "viewAdminDashboard",
+      "viewOwnzCode",
+      "viewOwnzDashboard",
+      "viewTerms"
+    ];
+
     const KEYS = {
-      session: "em_v2_session",
-      records: "em_v2_records",
-      admins: "em_v2_admins",
-      blacklist: "em_v2_blacklist",
-      ownzUnlocked: "em_v2_ownz_unlocked"
+      session: "em_v3_session",
+      records: "em_v3_records",
+      admins: "em_v3_admins",
+      blacklist: "em_v3_blacklist",
+      ownzUnlocked: "em_v3_ownz_unlocked"
     };
 
     let currentSession = null;
+    let previousView = "viewAuth";
 
     function loadJson(key, fallback) {
       try {
@@ -854,6 +860,12 @@
       return list.includes(email.trim().toLowerCase());
     }
 
+    function isAdminEmail(email) {
+      if (!email) return false;
+      const admins = loadJson(KEYS.admins, []);
+      return admins.includes(email.trim().toLowerCase());
+    }
+
     function setAlert(elId, type, text) {
       const el = document.getElementById(elId);
       if (!el) return;
@@ -865,15 +877,74 @@
       el.innerHTML = `<div class="alert ${cls}">${escapeHtml(text)}</div>`;
     }
 
+    function getActiveViewId() {
+      for (const id of ALL_VIEWS) {
+        const el = document.getElementById(id);
+        if (el && !el.classList.contains("hidden")) return id;
+      }
+      return "viewAuth";
+    }
+
+    function switchView(targetViewId) {
+      const current = getActiveViewId();
+      if (current !== targetViewId && targetViewId !== "viewOwnzCode" && targetViewId !== "viewTerms") {
+        previousView = current;
+      }
+      for (const id of ALL_VIEWS) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (id === targetViewId) el.classList.remove("hidden");
+        else el.classList.add("hidden");
+      }
+      if (targetViewId === "viewOwnzDashboard") {
+        renderOwnzDashboard();
+      } else if (targetViewId === "viewAdminDashboard") {
+        renderAdminDashboard();
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function routeAuthenticatedUser(sessionObj) {
+      if (sessionObj && sessionObj.email && isBlacklisted(sessionObj.email)) {
+        setAlert("authMessage", "error", "Access Denied: This email is blacklisted.");
+        switchView("viewAuth");
+        return;
+      }
+
+      currentSession = sessionObj || { name: "Seller", email: "user@earnmoney.official", method: "Direct" };
+      saveJson(KEYS.session, currentSession);
+      setAlert("authMessage", "", "");
+
+      if (isAdminEmail(currentSession.email)) {
+        document.getElementById("adminSessionLabel").textContent =
+          `${currentSession.name} (${currentSession.email})`;
+        switchView("viewAdminDashboard");
+      } else {
+        document.getElementById("userSessionLabel").textContent =
+          `${currentSession.name} (${currentSession.email})`;
+        switchView("viewUserDashboard");
+      }
+    }
+
+    function navigateToHomeDashboard() {
+      if (loadJson(KEYS.ownzUnlocked, false) === true) {
+        switchView("viewOwnzDashboard");
+        return;
+      }
+      if (currentSession) {
+        routeAuthenticatedUser(currentSession);
+      } else {
+        switchView("viewAuth");
+      }
+    }
+
     function decodeJwtResponse(token) {
       try {
         if (!token || typeof token !== "string") return {};
         const parts = token.split(".");
         if (parts.length < 2) return {};
         let base64 = parts[1].replace(/-/g, "+").replace(/_/g, "/");
-        while (base64.length % 4) {
-          base64 += "=";
-        }
+        while (base64.length % 4) base64 += "=";
         const bin = atob(base64);
         const bytes = new Uint8Array(bin.length);
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
@@ -883,41 +954,21 @@
       }
     }
 
-    function enterDashboard(sessionObj) {
-      if (sessionObj && sessionObj.email && isBlacklisted(sessionObj.email)) {
-        setAlert("authMessage", "error", "Access Denied: This email is blacklisted by Ownz.");
-        return;
-      }
-
-      currentSession = sessionObj || { name: "Verified Seller", email: "Member Account", method: "Direct" };
-      saveJson(KEYS.session, currentSession);
-
-      document.getElementById("authCard").classList.add("hidden");
-      document.getElementById("dashboardCard").classList.remove("hidden");
-      document.getElementById("activeUserLabel").textContent =
-        `${currentSession.name} (${currentSession.email})`;
-      setAlert("authMessage", "", "");
-    }
-
     window.handleCredentialResponse = function(response) {
       const payload = response && response.credential ? decodeJwtResponse(response.credential) : {};
-      const email = (payload.email || "google.user@gmail.com").trim();
-      if (isBlacklisted(email)) {
-        setAlert("authMessage", "error", "This Google account is blacklisted.");
-        return;
-      }
-      enterDashboard({
+      const email = (payload.email || "google.user@gmail.com").trim().toLowerCase();
+      routeAuthenticatedUser({
         name: payload.name || "Google User",
-        email: email,
+        email,
         method: "Google"
       });
     };
 
-    function quickContinueDashboard() {
-      enterDashboard({
+    function openUserDashboardDirect() {
+      routeAuthenticatedUser({
         name: "Trusted Seller",
         email: "seller@earnmoney.official",
-        method: "Quick Access"
+        method: "Direct User"
       });
     }
 
@@ -925,46 +976,36 @@
       event.preventDefault();
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const password = document.getElementById("loginPassword").value;
-
       if (!email || !password) {
         setAlert("authMessage", "error", "Please enter both email and password.");
         return;
       }
-
-      if (isBlacklisted(email)) {
-        setAlert("authMessage", "error", "Login blocked: This email is on the blacklist.");
-        return;
-      }
-
-      const displayName = email.split("@")[0];
-      enterDashboard({
-        name: displayName,
-        email: email,
+      routeAuthenticatedUser({
+        name: email.split("@")[0],
+        email,
         method: "Email/Password"
       });
     }
 
-    function signOutUser() {
+    function signOutAll() {
       currentSession = null;
+      saveJson(KEYS.ownzUnlocked, false);
       try {
         localStorage.removeItem(KEYS.session);
       } catch (e) {}
-      document.getElementById("dashboardCard").classList.add("hidden");
-      document.getElementById("authCard").classList.remove("hidden");
-      setAlert("authMessage", "info", "You have signed out.");
+      setAlert("authMessage", "info", "Signed out successfully.");
+      switchView("viewAuth");
     }
 
-    function openOwnzCodePrompt() {
-      document.getElementById("ownzCodeCard").classList.remove("hidden");
+    function openOwnzGate() {
+      if (loadJson(KEYS.ownzUnlocked, false) === true) {
+        switchView("viewOwnzDashboard");
+        return;
+      }
       setAlert("ownzCodeMessage", "", "");
-      document.getElementById("ownzCodeInput").focus();
-      document.getElementById("ownzCodeCard").scrollIntoView({ behavior: "smooth" });
-    }
-
-    function closeOwnzCodePrompt() {
-      document.getElementById("ownzCodeCard").classList.add("hidden");
       document.getElementById("ownzCodeInput").value = "";
-      setAlert("ownzCodeMessage", "", "");
+      switchView("viewOwnzCode");
+      setTimeout(() => document.getElementById("ownzCodeInput").focus(), 100);
     }
 
     function verifyOwnzCode(event) {
@@ -972,19 +1013,20 @@
       const code = document.getElementById("ownzCodeInput").value.trim();
       if (code === OWNZ_SECRET_CODE) {
         saveJson(KEYS.ownzUnlocked, true);
-        document.getElementById("ownzCodeCard").classList.add("hidden");
         document.getElementById("ownzCodeInput").value = "";
-        document.getElementById("ownzPanelCard").classList.remove("hidden");
-        renderOwnzPanel();
-        document.getElementById("ownzPanelCard").scrollIntoView({ behavior: "smooth" });
+        switchView("viewOwnzDashboard");
       } else {
-        setAlert("ownzCodeMessage", "error", "Invalid Ownz code. Try again.");
+        setAlert("ownzCodeMessage", "error", "Incorrect Ownz code.");
       }
     }
 
-    function lockOwnzPanel() {
+    function lockOwnzAndExit() {
       saveJson(KEYS.ownzUnlocked, false);
-      document.getElementById("ownzPanelCard").classList.add("hidden");
+      if (currentSession) {
+        routeAuthenticatedUser(currentSession);
+      } else {
+        switchView("viewAuth");
+      }
     }
 
     function addAdmin(event) {
@@ -992,7 +1034,6 @@
       const input = document.getElementById("newAdminEmail");
       const email = input.value.trim().toLowerCase();
       if (!email) return;
-
       const admins = loadJson(KEYS.admins, []);
       if (!admins.includes(email)) {
         admins.push(email);
@@ -1003,7 +1044,7 @@
     }
 
     function removeAdmin(email) {
-      const admins = loadJson(KEYS.admins, []).filter((item) => item !== email);
+      const admins = loadJson(KEYS.admins, []).filter((x) => x !== email);
       saveJson(KEYS.admins, admins);
       renderAdmins();
     }
@@ -1013,7 +1054,6 @@
       const input = document.getElementById("blacklistEmail");
       const email = input.value.trim().toLowerCase();
       if (!email) return;
-
       const list = loadJson(KEYS.blacklist, []);
       if (!list.includes(email)) {
         list.push(email);
@@ -1023,13 +1063,13 @@
       renderBlacklist();
 
       if (currentSession && currentSession.email && currentSession.email.toLowerCase() === email) {
-        signOutUser();
+        signOutAll();
         setAlert("authMessage", "error", `${email} has been blacklisted.`);
       }
     }
 
     function removeBlacklist(email) {
-      const list = loadJson(KEYS.blacklist, []).filter((item) => item !== email);
+      const list = loadJson(KEYS.blacklist, []).filter((x) => x !== email);
       saveJson(KEYS.blacklist, list);
       renderBlacklist();
     }
@@ -1039,7 +1079,7 @@
       const el = document.getElementById("adminsList");
       if (!el) return;
       if (admins.length === 0) {
-        el.innerHTML = `<span style="font-size: 12px; color: var(--text-muted);">No extra admins added yet.</span>`;
+        el.innerHTML = `<span style="font-size: 12px; color: var(--text-muted);">No admins added yet.</span>`;
         return;
       }
       el.innerHTML = admins
@@ -1074,42 +1114,30 @@
         .join("");
     }
 
-    function deleteSingleRecord(index) {
-      const records = loadJson(KEYS.records, []);
-      records.splice(index, 1);
-      saveJson(KEYS.records, records);
-      renderAllRecordsViews();
-    }
-
-    function clearAllRecords() {
-      saveJson(KEYS.records, []);
-      renderAllRecordsViews();
-    }
-
-    function renderOwnzForms() {
-      const records = loadJson(KEYS.records, []);
-      const el = document.getElementById("ownzFormsList");
-      if (!el) return;
-      if (records.length === 0) {
-        el.innerHTML = `<div class="empty-state">No submitted forms found.</div>`;
-        return;
+    function buildRecordCardsHtml(records, allowDelete) {
+      if (!records || records.length === 0) {
+        return `<div class="empty-state">No submitted forms yet.</div>`;
       }
-      el.innerHTML = records
+      return records
         .map(
           (r, idx) => `
-          <div class="record-card" style="margin-bottom: 10px;">
+          <div class="record-card">
             <div class="record-head">
-              <span>#${records.length - idx} • ${escapeHtml(r.submittedBy)}</span>
+              <span><strong>#${records.length - idx}</strong> • ${escapeHtml(r.submittedBy)}</span>
               <div style="display: flex; gap: 6px; align-items: center;">
                 <span>${escapeHtml(r.time)}</span>
-                <button type="button" class="btn btn-danger btn-sm" style="padding: 3px 8px;" onclick="deleteSingleRecord(${idx})">Delete</button>
+                ${
+                  allowDelete
+                    ? `<button type="button" class="btn btn-danger btn-sm" style="padding: 2px 8px;" onclick="deleteSingleRecord(${idx})">Delete</button>`
+                    : ""
+                }
               </div>
             </div>
             <div class="record-field"><strong>Product:</strong> ${escapeHtml(r.product)}</div>
             <div class="record-field"><strong>Category:</strong> ${escapeHtml(r.category)}</div>
             <div class="record-field"><strong>Price:</strong> ${escapeHtml(r.price)}</div>
             <div class="record-field"><strong>Password:</strong> ${escapeHtml(r.password)}</div>
-            <div class="record-field"><strong>Contact:</strong> ${escapeHtml(r.contact)}</div>
+            <div class="record-field"><strong>Contact / Discord:</strong> ${escapeHtml(r.contact)}</div>
             <div class="record-field"><strong>Status:</strong> ${escapeHtml(r.status)}</div>
             <div class="record-field"><strong>Details / Text:</strong> ${escapeHtml(r.details)}</div>
           </div>
@@ -1118,10 +1146,30 @@
         .join("");
     }
 
-    function renderOwnzPanel() {
+    function deleteSingleRecord(index) {
+      const records = loadJson(KEYS.records, []);
+      records.splice(index, 1);
+      saveJson(KEYS.records, records);
+      renderOwnzDashboard();
+      renderAdminDashboard();
+    }
+
+    function clearAllRecords() {
+      saveJson(KEYS.records, []);
+      renderOwnzDashboard();
+      renderAdminDashboard();
+    }
+
+    function renderOwnzDashboard() {
       renderAdmins();
       renderBlacklist();
-      renderOwnzForms();
+      const records = loadJson(KEYS.records, []);
+      document.getElementById("ownzFormsList").innerHTML = buildRecordCardsHtml(records, true);
+    }
+
+    function renderAdminDashboard() {
+      const records = loadJson(KEYS.records, []);
+      document.getElementById("adminFormsList").innerHTML = buildRecordCardsHtml(records, false);
     }
 
     function handleProductSubmit(event) {
@@ -1148,7 +1196,8 @@
         ? `${currentSession.name} (${currentSession.email})`
         : "Trusted Seller";
 
-      const newRecord = {
+      const records = loadJson(KEYS.records, []);
+      records.unshift({
         submittedBy: actor,
         product,
         category,
@@ -1158,10 +1207,7 @@
         status,
         details,
         time: new Date().toLocaleString()
-      };
-
-      const records = loadJson(KEYS.records, []);
-      records.unshift(newRecord);
+      });
       saveJson(KEYS.records, records);
 
       document.getElementById("detailedSellForm").reset();
@@ -1170,82 +1216,33 @@
       setAlert(
         "submitStatusMsg",
         "success",
-        "Form submitted successfully! Record is now public below. Join https://discord.gg/yw7FbWKyT to continue your payment."
+        "Form submitted privately for Ownz/Admin review! Join https://discord.gg/yw7FbWKyT to continue payment."
       );
-      renderAllRecordsViews();
     }
 
-    function renderPublicRecords() {
-      const records = loadJson(KEYS.records, []);
-      const el = document.getElementById("publicRecordsList");
-      if (!el) return;
-
-      if (records.length === 0) {
-        el.innerHTML = `<div class="empty-state">No forms submitted yet. Sign in above and submit a product to see it here.</div>`;
-        return;
-      }
-
-      el.innerHTML = records
-        .map(
-          (r, idx) => `
-          <div class="record-card">
-            <div class="record-head">
-              <span><strong>Form #${records.length - idx}</strong> • ${escapeHtml(r.submittedBy)}</span>
-              <span>${escapeHtml(r.time)}</span>
-            </div>
-            <div class="record-field"><strong>What is your product:</strong> ${escapeHtml(r.product)}</div>
-            <div class="record-field"><strong>Category:</strong> ${escapeHtml(r.category)}</div>
-            <div class="record-field"><strong>Price:</strong> ${escapeHtml(r.price)}</div>
-            <div class="record-field"><strong>Password Info:</strong> ${escapeHtml(r.password)}</div>
-            <div class="record-field"><strong>Contact / Discord:</strong> ${escapeHtml(r.contact)}</div>
-            <div class="record-field"><strong>Status:</strong> ${escapeHtml(r.status)}</div>
-            <div class="record-field"><strong>Text / Details:</strong> ${escapeHtml(r.details)}</div>
-          </div>
-        `
-        )
-        .join("");
+    function openTermsView() {
+      switchView("viewTerms");
     }
 
-    function renderAllRecordsViews() {
-      renderPublicRecords();
-      renderOwnzForms();
-    }
-
-    function scrollToSection(id) {
-      const el = document.getElementById(id);
-      if (el) el.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function toggleTermsSection() {
-      const content = document.getElementById("termsContent");
-      const card = document.getElementById("termsCard");
-      card.classList.remove("hidden");
-      content.classList.toggle("hidden");
-      card.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function showTermsSection(event) {
+    function openTermsFromLink(event) {
       if (event) event.preventDefault();
-      document.getElementById("termsCard").classList.remove("hidden");
-      document.getElementById("termsContent").classList.remove("hidden");
-      document.getElementById("termsCard").scrollIntoView({ behavior: "smooth" });
+      switchView("viewTerms");
     }
 
     window.addEventListener("DOMContentLoaded", () => {
-      renderAllRecordsViews();
+      if (loadJson(KEYS.ownzUnlocked, false) === true) {
+        switchView("viewOwnzDashboard");
+        return;
+      }
 
       const savedSession = loadJson(KEYS.session, null);
       if (savedSession && (!savedSession.email || !isBlacklisted(savedSession.email))) {
-        enterDashboard(savedSession);
-      }
-
-      if (loadJson(KEYS.ownzUnlocked, false) === true) {
-        document.getElementById("ownzPanelCard").classList.remove("hidden");
-        renderOwnzPanel();
+        routeAuthenticatedUser(savedSession);
+      } else {
+        switchView("viewAuth");
       }
     });
   </script>
 </body>
   </html>
-            
-         
+  
