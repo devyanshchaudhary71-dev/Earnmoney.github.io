@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vexorials Asia — AI Bot Dashboard</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>private bot (vexorials asia )</h1>
+        <p class="subtitle">AI Agent + Bot Config Dashboard</p>
+      </div>
+      <div class="actions">
+        <label class="btn secondary">
+          Load bot_config.json
+          <input type="file" id="configFileInput" accept=".json" hidden />
+        </label>
+        <button id="downloadJsonBtn" class="btn primary">Export Config</button>
+      </div>
+    </header>
+
+    <section class="panel full-width ai-panel">
+      <h2>AI Bot Customizer Agent</h2>
+      <p class="subtitle">Prompt likho (jaise: <code>Add Ban command</code>) aur config update karo.</p>
+      <div class="row">
+        <input
+          type="text"
+          id="aiPromptInput"
+          placeholder="Ex: Add Ban command"
+        />
+        <button id="runAiBtn" class="btn primary">Run Prompt</button>
+      </div>
+      <pre id="aiStatusBox" class="ai-box">AI Agent ready. Enter a single instruction above.</pre>
+    </section>
+
+    <section class="stats-grid" id="statsGrid">
+      <div class="card"><span>Prefix</span><strong id="statPrefix">!</strong></div>
+      <div class="card"><span>Team Name</span><strong id="statTeam">乛 Team Vxr</strong></div>
+      <div class="card"><span>Prefix Tag</span><strong id="statTag">V乂尺</strong></div>
+      <div class="card"><span>Access Roles</span><strong id="statRolesCount">0</strong></div>
+    </section>
+
+    <main class="panels">
+      <section class="panel">
+        <h2>Access Control</h2>
+        <div class="row">
+          <input type="text" id="roleIdInput" placeholder="Role ID to toggle" />
+          <button id="addRoleBtn" class="btn primary">Toggle Role</button>
+        </div>
+        <ul id="accessRolesList" class="list"></ul>
+
+        <h3>Authorized Users</h3>
+        <div class="row">
+          <input type="text" id="userIdInput" placeholder="User ID to toggle" />
+          <button id="addUserBtn" class="btn primary">Toggle User</button>
+        </div>
+        <ul id="accessUsersList" class="list"></ul>
+      </section>
+
+      <section class="panel">
+        <h2>Welcome & Goodbye</h2>
+        <label class="field">
+          <span>Welcome Channel ID</span>
+          <input type="text" id="welcomeChannelInput" placeholder="0" />
+        </label>
+        <label class="field">
+          <span>Welcome Message</span>
+          <input type="text" id="welcomeMsgInput" placeholder="Welcome {user.mention}!" />
+        </label>
+        <label class="field">
+          <span>Goodbye Channel ID</span>
+          <input type="text" id="goodbyeChannelInput" placeholder="0" />
+        </label>
+        <label class="field">
+          <span>Goodbye Message</span>
+          <input type="text" id="goodbyeMsgInput" placeholder="Goodbye {user.display_name}!" />
+        </label>
+        <button id="saveNoticesBtn" class="btn primary">Apply Notice Settings</button>
+      </section>
+
+      <section class="panel full-width">
+        <h2>User Badges</h2>
+        <div class="row">
+          <input type="text" id="badgeUserIdInput" placeholder="Discord User ID" />
+          <select id="badgeSelect">
+            <option value="Owner">👑 Owner</option>
+            <option value="Admin">🛡️ Admin</option>
+            <option value="Modretion">🔨 Modretion</option>
+            <option value="Vip">💎 Vip</option>
+            <option value="Premium">✨ Premium</option>
+            <option value="Aura">🔥 Aura</option>
+            <option value="Eren kisses">💋 Eren kisses</option>
+            <option value="Havels">⚔️ Havels</option>
+            <option value="Member">🎖️ Member</option>
+          </select>
+          <button id="addBadgeBtn" class="btn primary">Add Badge</button>
+        </div>
+        <div id="badgesContainer" class="badges-grid"></div>
+      </section>
+    </main>
+  </div>
+  <script src="app.js"></script>
+</body>
+        </html>
+        
